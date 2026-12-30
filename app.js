@@ -1,5 +1,5 @@
 'use strict';
-self.STAND='30.12.2026, 07:40 Uhr';
+self.STAND='30.12.2026, 08:17 Uhr';
 {
 const $=s=>document.querySelector(s),main=$('#main'),side=$('#side'),dlg=$('#sheet'),app=$('#app'),toastEl=$('#toast');
 const I={spiel:'<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.200v.01M17.800 13.800v.01"/>',buch:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',task:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',list:'<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',meal:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',fam:'<circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-8 13-8 13 0M15 5a3.3 3.3 0 010 6M18 20c0-3-.6-4.600-2-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',ck:'<path d="M5 12.500l5 5 9-11"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/>'};
@@ -67,8 +67,13 @@ function tasksOn(n){const r=[],td=today();for(const t of T()){
   return r}
 function rows(t,base){const w=whoOf(t),ms=t.each?(w.length?w:mem()):[null];return ms.map(m=>{const key=m?base+'_'+m.id:base;return{t,m,key,done:(t.done||{})[key]||null}})}
 const mine=(q,id)=>q.m?q.m.id===id:(q.t.who||[]).includes(id);
+/* Verdiente Sterne stehen beim Abhaken fest (p), spätere Änderungen an der Aufgabe zählen erst ab dann */
+const verdient=(t,k)=>{const i=k.indexOf('_');return t.p?.[k]||{n:t.stars||0,w:i>0?[k.slice(i+1)]:t.who||[]}};
+const festhalten=t=>{const p={};for(const k in t.done||{})if(t.done[k]&&!t.p?.[k])p[k]=verdient(t,k);return p};
+async function ausgleich(){if(mode!=='live'||S.settings.ausgleich)return;const s=stars(),u={};for(const m in s)if(s[m]<0)u[uid()]={m,c:s[m],d:iso(today())};if(!await put('settings','ausgleich',{am:iso(today())})||!Object.keys(u).length)return;
+  await(S.rewards.spiel?patch('rewards','spiel',{used:u}):put('rewards','spiel',{title:'Minispiel',cost:3,gone:true,used:u}))}
 function stars(){const r={};for(const m of mem())r[m.id]=0;
-  for(const t of Object.values(S.tasks))if(t.stars)for(const k in t.done||{})if(t.done[k]){const i=k.indexOf('_');(i>0?[k.slice(i+1)]:t.who||[]).forEach(x=>{if(x in r)r[x]+=t.stars})}
+  for(const t of Object.values(S.tasks))for(const k in t.done||{})if(t.done[k]){const p=verdient(t,k);if(p.n)p.w.forEach(x=>{if(x in r)r[x]+=p.n})}
   for(const w of Object.values(S.rewards))for(const k in w.used||{}){const u=w.used[k];if(u&&u.m in r)r[u.m]-=u.c}return r}
 const st=n=>`<span class="st" aria-label="${n} Sterne">${n}${ic('star')}</span>`;
 const tk=(q,sub)=>`<div class="tk${q.done?' done':''}"><button class="ck" data-a="tick" data-id="${esc(q.t.id)}" data-k="${esc(q.key)}" aria-label="${q.done?'Wieder öffnen':'Erledigt'}: ${esc(q.t.title)}"><i>${ic('ck')}</i></button><button class="tt" data-a="task" data-id="${esc(q.t.id)}">${esc(q.t.title)}${sub?`<small>${esc(sub)}</small>`:''}</button>${q.t.stars?st(q.t.stars):''}</div>`;
@@ -566,7 +571,7 @@ async function save(scope){
     if(scope==='one')job=async()=>await put('events',uid(),{...e,rep:'none',until:'',ex:[]})&&await patch('events',s.id,{ex:[...(o.ex||[]),iso(s.occ)]});
     else if(scope==='all'){const sh=dn(d.start)-s.occ,st=dn(o.start)+sh;job=()=>put('events',s.id,{...e,start:iso(st),end:iso(st+lenOf(d)),ex:(o.ex||[]).map(x=>iso(dn(x)+sh))})}
     else job=()=>put('events',s.id||uid(),e)}
-  else if(k==='task'){if(!d.date){d.rep='none';d.until='';d.time=''}const e={...d,title:d.title.trim(),stars:+d.stars||0};if(e.who.length===1)e.each=false;if(s.id)delete e.done;job=()=>s.id?patch('tasks',s.id,e):put('tasks',uid(),e)}
+  else if(k==='task'){if(!d.date){d.rep='none';d.until='';d.time=''}const e={...d,title:d.title.trim(),stars:+d.stars||0};if(e.who.length===1)e.each=false;delete e.p;if(s.id){delete e.done;e.p=festhalten(S.tasks[s.id]||{})}job=()=>s.id?patch('tasks',s.id,e):put('tasks',uid(),e)}
   else if(k==='logo')job=async()=>{const old=S.settings.logo?.photo||'',e={photo:old};if(S.settings.logo?.demo)e.demo=S.settings.logo.demo;
     if(crop){const b=await cropBlob();if(mode==='demo')e.demo=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
       else{if(!assets)assets=await self.claude?.use?.('assets');if(!assets)throw new Error('Foto-Speicher nicht erreichbar');e.photo=(await assets.upload(b)).id}}
@@ -592,7 +597,7 @@ async function erase(scope){const s=sheet,id=s.id;
     if(scope==='one'){if(await patch('events',id,{ex:[...(o.ex||[]),iso(s.occ)]}))toast('Termin gelöscht',()=>patch('events',id,{ex:o.ex||[]}))}
     else if(scope==='from'&&s.occ>dn(o.start)){if(await patch('events',id,{until:iso(s.occ-1)}))toast('Termine gelöscht',()=>patch('events',id,{until:o.until||''}))}
     else remove('events',id,'Termin')}
-  else if(s.kind==='task'){close();const t=S.tasks[id];if(t.stars&&Object.values(t.done||{}).some(Boolean)){if(await patch('tasks',id,{gone:true}))toast('Aufgabe gelöscht',()=>patch('tasks',id,{gone:false}))}else remove('tasks',id,'Aufgabe')}
+  else if(s.kind==='task'){close();const t=S.tasks[id];if(Object.keys(t.done||{}).some(k=>t.done[k]&&verdient(t,k).n)){if(await patch('tasks',id,{gone:true}))toast('Aufgabe gelöscht',()=>patch('tasks',id,{gone:false}))}else remove('tasks',id,'Aufgabe')}
   else if(s.kind==='reward'){close();if(await patch('rewards',id,{gone:true}))toast('Wunsch gelöscht',()=>patch('rewards',id,{gone:false}))}
   else if(s.kind==='list'){close();const l=S.lists[id],it=items(id);pref.list='einkauf';savePref();if(!await del('lists',id))return;for(const x of it)await del('items',x.id);toast('Liste gelöscht',async()=>{await put('lists',id,l);for(const{id:i,...x}of it)await put('items',i,x)})}
   else if(s.kind==='member'){if(!scope){s.ask='del';return draw()}close();const p=S.members[id].photo;if(await del('members',id)){toast('Mitglied entfernt');if(p&&assets)assets.delete(p).catch(()=>{})}}}
@@ -794,7 +799,8 @@ const A={
   async new(e){if(e.k==='reward'&&!await erlaubt())return;open({kind:e.k,d:blank(e.k)},FOC[e.k])},note(){open({kind:'note',d:blank('note')},'text')},search(){open({kind:'search',d:{q:''}},'q')},
   slot(e,ev,el){const m=Math.floor((ev.clientY-el.getBoundingClientRect().top)/56*2)*30;open({kind:'event',d:blank('event',+e.n,Math.max(0,Math.min(1410,m)),e.m?[e.m]:[])},'title')},
   cellnew(e){open({kind:'event',d:blank('event',+e.n,undefined,e.m?[e.m]:[])},'title')},
-  tick(e){const t=S.tasks[e.id];if(t)patch('tasks',e.id,{done:{[e.k]:(t.done||{})[e.k]?null:iso(today())}}).then(()=>{if(sheet?.kind==='tagauf')draw()})},
+  tick(e){const t=S.tasks[e.id];if(!t)return;const auf=(t.done||{})[e.k],p=verdient(t,e.k);if(auf&&p.n){const s=stars(),w=p.w.find(x=>M(x)&&s[x]<p.n);if(w)return toast('Das geht nicht mehr: '+M(w).name+' hat die Sterne dafür schon ausgegeben')}
+    patch('tasks',e.id,{done:{[e.k]:auf?null:iso(today())},p:{[e.k]:auf?null:p}}).then(()=>{if(sheet?.kind==='tagauf')draw()})},
   item(e){patch('items',e.id,{done:!S.items[e.id].done})},list(e){pref.list=e.id;savePref();render()},
   rm:e=>remove(e.c,e.id,e.l),
   async clear(e){const d=items(e.id).filter(x=>x.done);for(const x of d)await del('items',x.id);toast('Erledigte entfernt',async()=>{for(const{id,...x}of d)await put('items',id,x)})},
@@ -876,7 +882,7 @@ async function boot(h){
   COLS.forEach(c=>db.collection(c).onSnapshot(q=>{
     live[c]=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));if(!q.metadata.fromCache)got.add(c);
     if(got.size===COLS.length){clearTimeout(wait);slow=false}
-    if(mode==='load'&&(got.has('members')||Object.keys(live.members).length))mode='live';if(got.size===COLS.length&&mode==='live'){zaehne();pinPruef()}
+    if(mode==='load'&&(got.has('members')||Object.keys(live.members).length))mode='live';if(got.size===COLS.length&&mode==='live'){zaehne();pinPruef();ausgleich()}
     render();if(sheet&&!busy&&sheet.kind!=='search')draw();
     if(!restored&&h?.sheet&&got.size===COLS.length){restored=true;if(!sheet){open(h.sheet)}}
   },e=>{console.warn(e);clearTimeout(wait);slow=true;render()}))}
