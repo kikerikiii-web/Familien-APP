@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Einkaufsliste</title><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#111113,#f5f5f7);--sub:light-dark(#5f5f66,#a5a5ad);--line:light-dark(#dcdce1,#38383a);--g:light-dark(#00873e,#30b566)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:400 19px/1.35 -apple-system,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));max-width:620px;margin:auto;-webkit-text-size-adjust:100%}
+h1{font-size:34px;line-height:1.15;overflow-wrap:anywhere}#n{color:var(--sub);margin:4px 0 16px}
+ul{list-style:none;padding:0;background:var(--card);border-radius:22px;overflow:hidden}ul:empty{display:none}h2{font-size:17px;color:var(--sub);margin:24px 0 8px 4px}
+li+li{border-top:1px solid var(--line)}button{font:inherit;color:inherit;background:none;border:0;width:100%;min-height:62px;padding:12px 16px;display:flex;align-items:center;gap:14px;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+i{flex:none;width:32px;height:32px;border:2.5px solid var(--g);border-radius:50%;display:grid;place-items:center}i svg{width:18px;fill:none;stroke:light-dark(#fff,#000);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+[aria-pressed=true] i{background:var(--g)}[aria-pressed=true] svg{visibility:visible}[aria-pressed=true] span{color:var(--sub);text-decoration:line-through}span{overflow-wrap:anywhere;min-width:0}button:focus-visible{outline:3px solid var(--g);outline-offset:-4px;border-radius:22px}
+</style></head><body><h1 id="t">Einkaufsliste</h1><p id="n" aria-live="polite"></p><ul id="o"></ul><h2 id="h" hidden>Im Wagen</h2><ul id="d"></ul>
+<script>
+/* Die Liste steckt im Teil hinter # der Adresse. Den schickt der Browser nie an einen Server. */
+const $=i=>document.getElementById(i),K='einkaufsliste';let L=null;
+const lesen=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},merken=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch{}};
+function laden(){const alt=lesen();let neu=null;
+  try{const b=atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),z=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0))).split('\n');if(z.length>2)neu={id:z[0],name:z[1],l:z.slice(2),d:{},t:Date.now()}}catch{}
+  /* Neu gescannt während desselben Einkaufs: Haken behalten */
+  if(neu&&alt)if(alt.id===neu.id)neu=alt;else if(alt.name===neu.name&&Date.now()-alt.t<12*36e5)neu.l.forEach((x,i)=>{const j=alt.l.indexOf(x);if(j>=0&&alt.d[j])neu.d[i]=1});
+  L=neu||alt;if(L)merken();zeigen()}
+function zeigen(){if(!L){$('n').textContent='Hier ist noch keine Liste. Tippe auf dem iPad unter „Listen“ auf „Aufs Handy“ und scanne den Code mit der Kamera.';return}
+  $('t').textContent=document.title=L.name;const offen=L.l.filter((x,i)=>!L.d[i]).length;$('n').textContent=offen?`Noch ${offen} von ${L.l.length}`:'Alles im Wagen!';$('o').textContent=$('d').textContent='';$('h').hidden=offen===L.l.length;
+  L.l.forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 7"/></svg></i>';s.textContent=x;b.append(s);b.setAttribute('aria-pressed',!!L.d[i]);b.onclick=()=>{if(L.d[i])delete L.d[i];else L.d[i]=1;L.t=Date.now();merken();zeigen()};li.append(b);$(L.d[i]?'d':'o').append(li)})}
+addEventListener('hashchange',laden);laden();if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
