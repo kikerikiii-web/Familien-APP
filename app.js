@@ -1,5 +1,5 @@
 'use strict';
-self.STAND='30.12.2026, 06:59 Uhr';
+self.STAND='30.12.2026, 07:11 Uhr';
 {
 const $=s=>document.querySelector(s),main=$('#main'),side=$('#side'),dlg=$('#sheet'),app=$('#app'),toastEl=$('#toast');
 const I={buch:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',task:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',list:'<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',meal:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',fam:'<circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-8 13-8 13 0M15 5a3.3 3.3 0 010 6M18 20c0-3-.6-4.600-2-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',ck:'<path d="M5 12.500l5 5 9-11"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/>'};
@@ -37,6 +37,7 @@ const whoOf=e=>(e.who||[]).map(M).filter(Boolean);
 const cs=m=>`--c:${okc(m.color)};--i:${inkOf(m.color)}`;
 const fam=()=>S.settings.family||{};
 const blobUrl=id=>self.fotoUrl?self.fotoUrl(id):'/_blob/'+id;
+const logoBild=d=>photo(S.settings?.logo||{})||d;
 const photo=m=>m.demo||(/^[\w-]{8,64}$/.test(m.photo||'')?blobUrl(m.photo):'');
 const av=(m,s)=>`<span class="av" style="${cs(m)}${s?`;--s:${s}px`:''}">${photo(m)?`<img src="${esc(photo(m))}" alt="">`:esc((m.name||'?').trim().slice(0,1).toUpperCase())}</span>`;
 function paint(e){let w=whoOf(e);const v=w.filter(m=>!pref.hide.includes(m.id));w=[...v,...w.filter(m=>!v.includes(m))].slice(0,6);if(!w.length)return cs(G);
@@ -114,9 +115,9 @@ listen(){const ls=lists(),l=ls.find(x=>x.id===pref.list)||ls[0],it=items(l.id),d
 essen(){const m=mon(V.at),t=today(),kb=kochbuch();return top('Essensplan',`${fmt(m,{day:'numeric',month:'long'})} bis ${fmt(m+6,{day:'numeric',month:'long'})}`,`<button class="btn" data-a="new" data-k="ingr">${ic('list')}Zutaten notieren</button>`+steps('Diese Woche'),'')+banner()+
   `<section class="card"><div class="meal mh"><span></span><span>Mittags</span><span>Abends</span><span>Wer kocht</span></div>${[0,1,2,3,4,5,6].map(i=>{const n=m+i,x=S.meals[iso(n)]||{},f=(k,l)=>`<div style="display:flex;align-items:center;background:var(--fill);border-radius:14px;min-width:0"><button id="m-${k}-${iso(n)}" class="ls" style="flex:1;min-width:0;font-weight:${x[k]?600:400}" data-a="speise" data-d="${iso(n)}" data-k="${k}" aria-label="${l} am ${fmt(n,{weekday:'long'})}${x[k]?': '+esc(x[k]):', Gericht auswählen'}"><span${x[k]?'':' class="mut"'}>${esc(x[k])||l}</span></button>${x[k]&&(hatRez(kb[x[k]])||kb[x[k]]?.g!=='Schnell und praktisch')?rezKnopf(x[k]):''}</div>`;return`<div class="meal${n===t?' now':''}"><b>${fmt(n,{weekday:'long'})}<small>${fmt(n,{day:'numeric',month:'long'})}</small></b>${f('lunch','Mittags')}${f('dinner','Abends')}<select id="m-cook-${iso(n)}" data-meal="cook" data-d="${iso(n)}" aria-label="Wer kocht am ${fmt(n,{weekday:'long'})}"><option value="">Offen</option>${mem().map(p=>`<option value="${esc(p.id)}"${x.cook===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`}).join('')}</section>`},
 familie(){const s=stars(),t=today();return top('Familie',mem().length===1?'1 Mitglied':mem().length+' Mitglieder','','member')+banner()+
-  `<div class="fam">${mem().map(m=>{const b=m.birthday&&occ(t,t+366,e=>e.id==='b:'+m.id)[0];return`<button data-a="member" data-id="${esc(m.id)}" style="${cs(m)}">${av(m)}<b>${esc(m.name)}</b><span>${b?(b.s===t?'Hat heute Geburtstag':'Geburtstag in '+(b.s-t)+(b.s-t===1?' Tag':' Tagen')):'Bearbeiten'}</span>${s[m.id]?st(s[m.id]):''}</button>`}).join('')}<button class="new" data-a="new" data-k="member">${ic('plus')}<b>Mitglied</b></button></div>
+  `<div class="fam">${mem().map(m=>{const b=m.birthday&&occ(t,t+366,e=>e.id==='b:'+m.id)[0];return`<button data-a="member" data-id="${esc(m.id)}" style="${cs(m)}">${av(m)}<b>${esc(m.name)}</b><span>${b?(b.s===t?'Hat heute Geburtstag':'Geburtstag<br>in '+(b.s-t)+(b.s-t===1?' Tag':' Tagen')):'Bearbeiten'}</span>${s[m.id]?st(s[m.id]):''}</button>`}).join('')}<button class="new" data-a="new" data-k="member">${ic('plus')}<b>Mitglied</b></button></div>
   <section class="card"><h2>Eure Listen</h2><p class="mut">Vorschläge ansehen, ändern, löschen und ergänzen</p>${Object.entries(ART).map(([k,a])=>`<div class="row"><span>${a.n}<br><small class="mut">${vorlagen(k).length} Einträge</small></span><button class="btn" style="background:var(--fill)" data-a="verwalten" data-v="${k}">Bearbeiten</button></div>`).join('')}</section>
-  <section class="card"><h2>Einstellungen</h2><div class="row"><label for="fname">Name der Familie</label><input id="fname" data-set="name" value="${esc(fam().name)}" placeholder="Familie …" maxlength="60"></div><div class="row"><label for="land">Feiertage für</label><select id="land" data-set="land">${Object.entries(LAND).map(([k,l])=>`<option value="${k}"${(fam().land||'')===k?' selected':''}>${l}</option>`).join('')}</select></div>${self.alsApp?'':`<div class="row" style="padding-block:10px"><img class="logo" src="logo.png" width="72" height="72" alt="Logo der App"><span style="flex:1">Logo für den Homebildschirm<br><small class="mut">Als Bild sichern und im Kurzbefehl als Symbol wählen</small></span><button class="btn" style="background:var(--fill)" data-a="logo">Sichern</button></div>`}${mode==='live'?`<div class="row" style="flex-wrap:wrap;padding-block:6px"><span style="flex:1 1 220px">Datensicherung<br><small class="mut">Alle Einträge und Fotos in einer Datei</small></span><button class="btn" style="background:var(--fill)" data-a="backup">Sichern</button><label class="btn" style="background:var(--fill);flex:none" for="restore">Laden</label><input class="vis" type="file" id="restore" accept=".json,application/json"></div>`:''}<div class="row"><span>An Apple Kalender übergeben<br><small class="mut">Termine und Geburtstage, auf Wunsch mit Erinnerung</small></span><button class="btn" style="background:var(--fill)" data-a="new" data-k="apple">Übergeben</button></div><div class="row"><span>Kalenderdatei importieren (.ics)<br><small class="mut">Zum Beispiel Müllabfuhr, Schule oder Verein</small></span><button class="btn" style="background:var(--fill)" data-a="new" data-k="ics">Importieren</button></div>${self.eigenstaendig&&!self.alsApp?`<div class="row"><span>Fassung der App<br><small class="mut">${esc(self.STAND)}</small></span><button class="btn" style="background:var(--fill)" data-a="update">Nach Neuem suchen</button></div>`:''}</section>`}};
+  <section class="card"><h2>Einstellungen</h2><div class="row"><label for="fname">Name der Familie</label><input id="fname" data-set="name" value="${esc(fam().name)}" placeholder="Familie …" maxlength="60"></div><div class="row"><label for="land">Feiertage für</label><select id="land" data-set="land">${Object.entries(LAND).map(([k,l])=>`<option value="${k}"${(fam().land||'')===k?' selected':''}>${l}</option>`).join('')}</select></div><div class="row" style="flex-wrap:wrap;padding-block:10px"><img class="logo" src="${logoBild('logo.png')}" width="72" height="72" style="object-fit:cover" alt="Logo der App"><span style="flex:1 1 200px">Logo der App<br><small class="mut">Steht oben links neben eurem Namen</small></span><button class="btn" style="background:var(--fill)" data-a="logofoto">Eigenes Foto</button>${self.alsApp?'':`<button class="btn" style="background:var(--fill)" data-a="logo">Sichern</button>`}</div>${mode==='live'?`<div class="row" style="flex-wrap:wrap;padding-block:6px"><span style="flex:1 1 220px">Datensicherung<br><small class="mut">Alle Einträge und Fotos in einer Datei</small></span><button class="btn" style="background:var(--fill)" data-a="backup">Sichern</button><label class="btn" style="background:var(--fill);flex:none" for="restore">Laden</label><input class="vis" type="file" id="restore" accept=".json,application/json"></div>`:''}<div class="row"><span>An Apple Kalender übergeben<br><small class="mut">Termine und Geburtstage, auf Wunsch mit Erinnerung</small></span><button class="btn" style="background:var(--fill)" data-a="new" data-k="apple">Übergeben</button></div><div class="row"><span>Kalenderdatei importieren (.ics)<br><small class="mut">Zum Beispiel Müllabfuhr, Schule oder Verein</small></span><button class="btn" style="background:var(--fill)" data-a="new" data-k="ics">Importieren</button></div>${self.eigenstaendig&&!self.alsApp?`<div class="row"><span>Fassung der App<br><small class="mut">${esc(self.STAND)}</small></span><button class="btn" style="background:var(--fill)" data-a="update">Nach Neuem suchen</button></div>`:''}</section>`}};
 let busyB=false;
 async function restore(file){if(busyB||mode!=='live')return;busyB=true;let n=0,bad=0;try{
   const j=JSON.parse(await file.text());if(j?.format!=='familienkalender'||!j.daten)throw{msg:'Das ist keine Sicherung dieser App'};
@@ -125,11 +126,11 @@ async function restore(file){if(busyB||mode!=='live')return;busyB=true;let n=0,b
     if(!/^[\w.~:@+-]{1,180}$/.test(id)||!d||typeof d!=='object'||Array.isArray(d)){bad++;continue}
     if(c==='events'&&!(day.test(d.start)&&day.test(d.end)&&(d.allDay||clock.test(d.from)&&clock.test(d.to)))){bad++;continue}
     if(c==='meals'&&!day.test(id)){bad++;continue}
-    const x={...d},old=S.members[id]?.photo;
-    if(c==='members'&&x.photo){const u=String(j.fotos?.[x.photo]||'').match(/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/);x.photo='';
+    const x={...d},bild=c==='members'||c==='settings'&&id==='logo',old=S[c][id]?.photo;
+    if(bild&&x.photo){const u=String(j.fotos?.[x.photo]||'').match(/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/);x.photo='';
       if(u){if(!assets)assets=await self.claude?.use?.('assets');if(assets){const b=atob(u[2]);x.photo=(await assets.upload(new Blob([Uint8Array.from(b,q=>q.charCodeAt(0))],{type:u[1]}))).id}}
       if(!x.photo)bad++}
-    if(await put(c,id,x)){n++;if(c==='members'&&old&&old!==x.photo&&assets)assets.delete(old).catch(()=>{})}else throw{msg:`Abgebrochen nach ${n} Einträgen`}
+    if(await put(c,id,x)){n++;if(bild&&old&&old!==x.photo&&assets)assets.delete(old).catch(()=>{})}else throw{msg:`Abgebrochen nach ${n} Einträgen`}
     if(!self.eigenstaendig)await new Promise(r=>setTimeout(r,120))}
   toast(`${n} Einträge geladen${bad?`, ${bad} unvollständig`:''}`)
 }catch(e){console.warn(e);toast(e?.msg||'Die Datei lässt sich nicht lesen')}busyB=false}
@@ -154,7 +155,7 @@ const timed=o=>!o.e.allDay&&o.s===o.t;
 const shell=(n,cw,heads,cols)=>`<div class="cal"><div class="tg" data-tg><div class="tgi" style="--n:${n};--cw:${cw}px"><div class="th c0"></div>${heads}<div class="hrs">${[...Array(23)].map((_,i)=>`<span style="top:${(i+1)*56}px">${pad(i+1)}:00</span>`).join('')}</div>${cols}</div></div></div>`;
 const now=()=>`<div class="nl" style="top:${nowMin()*56/60}px"></div>`;
 function grid(){const m=mon(V.at),t=today();let h='',c='';for(let i=0;i<7;i++){const n=m+i,os=occ(n,n);
-  h+=`<div class="th${n===t?' now':''}${hol(n)?' hol':''}"><button data-a="day" data-n="${n}">${fmt(n,{weekday:'short'})} <span class="num">${D(n).getUTCDate()}</span></button>${hol(n)?`<span class="chip h">${esc(hol(n))}</span>`:''}${os.filter(o=>!timed(o)).map(o=>chip(o)).join('')}</div>`;
+  h+=`<div class="th${n===t?' now':''}${hol(n)?' hol':''}"><button data-a="day" data-n="${n}">${fmt(n,{weekday:'short'})} <span class="num">${D(n).getUTCDate()}</span></button>${tagKnopf(n)}${hol(n)?`<span class="chip h">${esc(hol(n))}</span>`:''}${os.filter(o=>!timed(o)).map(o=>chip(o)).join('')}</div>`;
   c+=`<div class="col" data-a="slot" data-n="${n}">${blocks(os.filter(timed))}${n===t?now():''}</div>`}return shell(7,104,h,c)}
 function dayPeople(){const n=V.at,ms=mem().filter(m=>!pref.hide.includes(m.id)),os=occ(n,n),g=os.filter(o=>!whoOf(o.e).length),t=n===today();
   const cs2=[...ms.map(m=>[m,os.filter(o=>(o.e.who||[]).includes(m.id))]),[{...G,name:'Alle'},g]];
@@ -179,13 +180,19 @@ function morph(a,b){
   A.slice(B.length).forEach(n=>n.remove())}
 const into=(el,h)=>{const t=document.createElement(el.tagName);t.innerHTML=h;morph(el,t)};
 let lastKey='';
+/* Wörter nie trennen: Passt eines nicht in sein Feld, wird die Schrift kleiner */
+const PASST='.b,.tt,.ls span,.fam b,.lane .hd b,.lane .ev,.tcol h2,#side h2 span,.cd span,.note span,.res span';
+function passt(root){const breit=e=>{const g=document.createRange();g.selectNodeContents(e);const s=getComputedStyle(e);return g.getBoundingClientRect().right>e.getBoundingClientRect().right-parseFloat(s.paddingRight)-parseFloat(s.borderRightWidth)+.6};
+  for(const e of[...root.querySelectorAll(PASST)].filter(e=>e.offsetParent&&breit(e))){const b=e.classList.contains('b'),k=e.querySelector('small');let f=parseFloat(getComputedStyle(e).fontSize);if(b)e.style.paddingLeft='4px';
+    while(f>(b?10:12)&&breit(e)){f--;e.style.fontSize=f+'px';if(k)k.style.fontSize=Math.min(f,13)+'px'}
+    if(!b&&breit(e))e.style.overflowWrap='anywhere'}}
 function render(){
   if(mode==='load'){if(slow)into(main,'<p class="load">Der Speicher antwortet noch nicht. Die App versucht es weiter.</p>');return}
   derive();const wel=mode==='nodb'||mode==='live'&&!mem().length;app.className=wel?'wel':'';
   if(wel){into(main,welcome());return}
-  into(side,`<h2><img class="logo" src="icon-180.png" width="46" height="46" alt=""><span>${esc(fam().name||'Familie')}</span></h2>`+NAV.map(([k,l,i])=>`<button class="nav" data-a="go" data-v="${k}"${V.view===k?' aria-current="page"':''}>${ic(i)}<span>${l}</span></button>`).join('')+`<h3>Im Kalender zeigen</h3>`+mem().map(m=>`<button class="who${pref.hide.includes(m.id)?' off':''}" style="${cs(m)}" data-a="hide" data-id="${esc(m.id)}" aria-pressed="${!pref.hide.includes(m.id)}">${av(m)}<b>${esc(m.name)}</b><span class="tog">${ic('ck')}</span></button>`).join(''));
+  into(side,`<h2><img class="logo" src="${logoBild('icon-180.png')}" width="46" height="46" style="object-fit:cover" alt=""><span>${esc(fam().name||'Familie')}</span></h2>`+NAV.map(([k,l,i])=>`<button class="nav" data-a="go" data-v="${k}"${V.view===k?' aria-current="page"':''}>${ic(i)}<span>${l}</span></button>`).join('')+`<h3>Im Kalender zeigen</h3>`+mem().map(m=>`<button class="who${pref.hide.includes(m.id)?' off':''}" style="${cs(m)}" data-a="hide" data-id="${esc(m.id)}" aria-pressed="${!pref.hide.includes(m.id)}">${av(m)}<b>${esc(m.name)}</b><span class="tog">${ic('ck')}</span></button>`).join(''));
   const key=V.view+(V.view==='kalender'?pref.cal+V.at:'');if(key!==lastKey)main.replaceChildren();
-  into(main,VIEW[V.view]());
+  into(main,VIEW[V.view]());passt(app);
   if(key!==lastKey){main.scrollTop=0;const g=main.querySelector('[data-tg]');if(g){const x=g.querySelector('[data-now]');g.scrollTop=pref.cal==='planer'?(x?x.offsetTop-150:0):7*56}lastKey=key}
 }
 
@@ -439,7 +446,7 @@ Marillenknödel|60|8 bis 12 Aprikosen;500 g Quark;150 g Mehl;50 g Grieß;1 Ei;30
 Hefeklöße mit Heidelbeeren|30|8 Hefeklöße (tiefgekühlt oder Kühlregal);600 g Heidelbeeren (tiefgekühlt);3 EL Zucker;1 EL Speisestärke;50 g Butter|Klöße nach Packung über Dampf garen./Heidelbeeren mit Zucker aufkochen, Stärke mit etwas kaltem Wasser verrühren und einrühren./Klöße mit Butter und Heidelbeersoße servieren.
 Müsli mit Obst|10|300 g Müsli oder Haferflocken;600 g Joghurt oder Milch;2 Bananen;2 Äpfel;200 g Beeren|Obst waschen und klein schneiden./Müsli mit Joghurt oder Milch in Schüsseln geben./Obst darüber verteilen.`.split('\n').map(l=>{const[t,m,z,a]=l.split('|');return[t,{m:+m,z:z.split(';').join('\n'),a:a.split('/').join('\n')}]}));
 /* Vorlagen: feste Liste plus eigene Änderungen (settings/gerichte, settings/aufgaben, settings/belohnungen) */
-const ART={gerichte:{n:'Gerichte',e:'Gericht',g:ESSEN.map(x=>[x[0],x[0]]),v:ESSEN.flatMap(([g,l])=>l.map(t=>({g,t,...REZ[t]})))},
+const ART={gerichte:{n:'Gerichte',e:'Gericht',g:[['Eigene Gerichte','Eigene Gerichte'],...ESSEN.map(x=>[x[0],x[0]])],v:ESSEN.flatMap(([g,l])=>l.map(t=>({g,t,...REZ[t]})))},
   aufgaben:{n:'Aufgaben',e:'Aufgabe',g:[['kind','Für Kinder'],['gross','Für Erwachsene']],v:Object.entries(VOR).flatMap(([g,l])=>l.map(([t,r,s,e])=>({g,t,r,s:s||0,e:!!e})))},
   belohnungen:{n:'Belohnungen',e:'Belohnung',g:BEL.map(x=>[x[0],x[0]]),v:BEL.flatMap(([g,l])=>l.map(([t,s])=>({g,t,s})))}};
 for(const a in ART)ART[a].v.forEach(x=>x.id='s'+hash(a+'|'+x.g+'|'+x.t));
@@ -459,6 +466,13 @@ function rezept(d){const x=kochbuch()[d.t],n=pref.pers||4,z=zeilen(x?.z).map(y=>
   (hatRez(x)?(z.length?`<section style="display:grid;gap:8px"><div class="row" style="padding:0"><h3>Zutaten</h3><div style="display:flex;align-items:center;gap:4px"><button type="button" class="btn" style="width:44px;padding:0;font-size:22px" data-a="pers" data-n="-1" aria-label="Weniger Personen"${n<2?' disabled':''}>−</button><span style="min-width:104px;text-align:center">${n===1?'1 Person':n+' Personen'}</span><button type="button" class="btn" style="width:44px;padding:0;font-size:22px" data-a="pers" data-n="1" aria-label="Mehr Personen"${n>19?' disabled':''}>+</button></div></div><div class="grp card" style="display:block;padding:2px 16px;${cs({color:'#0062e6'})}">${z.map((y,i)=>`<div class="tk${aus.includes(i)?'':' done'}"><button type="button" class="ck" role="checkbox" aria-checked="${!aus.includes(i)}" data-a="zutat" data-n="${i}" aria-label="${esc(y)}"><i>${ic('ck')}</i></button><button type="button" class="tt" style="text-decoration:none;opacity:${aus.includes(i)?.55:1}" tabindex="-1" data-a="zutat" data-n="${i}">${esc(y)}</button></div>`).join('')}</div><p class="mut">Was ihr noch zu Hause habt, einfach abwählen.</p><button type="button" class="btn pri" data-a="einkauf"${k&&!busy?'':' disabled'}>${ic('list')}${k===1?'1 Zutat':k+' Zutaten'} auf die Einkaufsliste</button></section>`:'')+
   (a.length?`<section style="display:grid;gap:8px"><h3>Zubereitung</h3><div class="grp" style="padding:4px 16px">${a.map((y,i)=>`<p style="display:flex;gap:12px;padding:10px 0;font-size:18px;line-height:1.45"><b style="flex:none;width:20px">${i+1}</b><span style="overflow-wrap:anywhere;min-width:0">${esc(y)}</span></p>`).join('')}</div></section>`:''):'<p class="mut">Für dieses Gericht gibt es noch kein Rezept.</p>')+
   `<button type="button" class="btn" data-a="rezedit">${hatRez(x)?'Rezept ändern':'Rezept eintragen'}</button><div style="height:70px"></div>`}
+/* Selbst eingetragene Gerichte gleich in die Liste übernehmen; gibt die neue oder zurückgeholte Kennung zurück */
+async function merken(t){const l=t.toLowerCase(),v=vorlagen('gerichte',1).filter(x=>x.t.toLowerCase()===l);if(v.some(x=>!x.weg))return'';
+  const id=v[0]?.id||'e'+uid();return await setVor('gerichte',{[id]:v[0]?{weg:false}:{t,g:'Eigene Gerichte',weg:false}})?id:''}
+/* Einmalig: schon früher eingetragene Gerichte nachtragen */
+async function nachtragen(){if(S.settings.gerichte?.nachgetragen)return;const k=kochbuch(),da=new Set(Object.keys(k).map(x=>x.toLowerCase())),o={nachgetragen:true};
+  for(const m of Object.values(S.meals))for(const f of['lunch','dinner']){const t=String(m[f]||'').trim();if(t&&!da.has(t.toLowerCase())){da.add(t.toLowerCase());o['e'+uid()]={t,g:'Eigene Gerichte',weg:false}}}
+  await setVor('gerichte',o)}
 const setMeal=(day,k,v)=>S.meals[day]?patch('meals',day,{[k]:v}):put('meals',day,{lunch:'',dinner:'',cook:'',[k]:v});
 function verwalten(d,s){const A=ART[d.art];if(s.ask==='zurueck')return ask('Alle gelöschten Einträge wieder anzeigen?',[['vzurueck','Zurückholen',1],['unask','Abbrechen',1]]);
   const q=(d.neu||'').trim().toLowerCase(),weg=vorlagen(d.art,1).filter(x=>x.weg).length,gr=gruppen(d.art).map(([k,l,v])=>[l,v.filter(x=>!q||x.t.toLowerCase().includes(q))]).filter(x=>x[1].length);
@@ -468,8 +482,18 @@ function verwalten(d,s){const A=ART[d.art];if(s.ask==='zurueck')return ask('Alle
   (weg?`<button type="button" class="btn" data-a="vfrag">${weg===1?'1 gelöschten Eintrag':weg+' gelöschte Einträge'} zurückholen</button>`:'')+'<div style="height:70px"></div>'}
 function vorlage(d,s){const a=d.art;return`<div class="grp">${title(d,ART[a].e)}${sel('g',a==='aufgaben'?'Für wen':'Gruppe',ART[a].g,d.g)}</div>`+
   (a==='gerichte'?`<div class="grp">${val('Dauer in Minuten',inp('m','number',d.m,'min="1" max="999" inputmode="numeric" aria-label="Dauer in Minuten"'))}</div><section style="display:grid;gap:8px"><h3>Zutaten für 4 Personen</h3><div class="grp"><textarea id="f-z" data-f="z" rows="8" maxlength="4000" placeholder="Eine Zutat pro Zeile, zum Beispiel: 500 g Nudeln" aria-label="Zutaten">${esc(d.z)}</textarea></div></section><section style="display:grid;gap:8px"><h3>Zubereitung</h3><div class="grp"><textarea id="f-a" data-f="a" rows="8" maxlength="6000" placeholder="Ein Schritt pro Zeile" aria-label="Zubereitung">${esc(d.a)}</textarea></div></section>`:a==='aufgaben'?`<div class="grp">${sel('r','Wiederholen',Object.entries(REP),d.r)}${sel('s','Sterne als Belohnung',STERNE,d.s)}${sw('e','Jede Person hakt einzeln ab',d.e)}</div>`:a==='belohnungen'?`<div class="grp">${val('Kostet Sterne',inp('s','number',d.s,'min="1" max="999" inputmode="numeric" aria-label="Sterne"'))}</div>`:'')+(s.id?`<button type="button" class="del" data-a="vweg" data-id="${esc(s.id)}">Löschen</button>`:'')}
-const TITLE={rezept:['Rezept'],vorlagen:['Vorlagen'],vorlage:['Neue Vorlage','Vorlage ändern'],gericht:['Gericht auswählen'],event:['Neuer Termin','Termin'],task:['Neue Aufgabe','Aufgabe'],member:['Neues Mitglied','Mitglied'],list:['Neue Liste','Liste'],reward:['Neue Belohnung','Belohnung'],note:['Neue Notiz'],search:['Suchen'],ingr:['Zutaten'],ics:['Kalender importieren'],apple:['An Apple Kalender']};
+const logoBlatt=d=>{const eig=crop||photo(d)&&!d.nophoto;return`<div class="ph0" style="${cs({color:'#0062e6'})}">${crop?`<div class="crop" id="crop" style="border-radius:22.5%"><img src="${crop.src}" alt="Ausschnitt verschieben" style="${cropCss()}"></div><input type="range" id="zoom" min="1" max="4" step="0.01" value="${crop.z}" aria-label="Foto vergrößern"><p class="mut">Foto verschieben, Regler zum Vergrößern</p>`:`<img class="logo" src="${eig?photo(d):'logo.png'}" width="180" height="180" style="object-fit:cover" alt="Logo der App">`}
+  <div><label class="btn" for="f-photo">${eig?'Anderes Foto':'Foto auswählen'}</label><input class="vis" type="file" id="f-photo" accept="image/*"> ${eig?'<button type="button" class="btn" data-a="nophoto">Balken-Logo zurückholen</button>':''}</div></div><p class="mut" style="text-align:center">Das Foto erscheint in der App. Das Symbol auf dem Homebildschirm bleibt gleich.</p>`};
+/* Aufgaben-Knopf unter jedem Tag der Wochenansicht */
+const tagAuf=n=>tasksOn(n).filter(q=>{const w=q.m?[q.m.id]:whoOf(q.t).map(m=>m.id);return!w.length||w.some(id=>!pref.hide.includes(id))});
+function tagKnopf(n){const q=tagAuf(n),o=q.filter(x=>!x.done).length;if(!q.length)return'<span style="height:34px"></span>';
+  return`<button data-a="tagauf" data-n="${n}" style="align-self:center;height:34px;min-width:52px;padding:0 12px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;background:${o?'var(--fill)':'#00873e'};color:${o?'inherit':'#fff'}" aria-label="${o?o===1?'1 offene Aufgabe':o+' offene Aufgaben':'Alle Aufgaben erledigt'} am ${fmt(n,{weekday:'long'})}">${ic('ck').replace('class="i"','class="i" style="width:16px;height:16px;stroke-width:3"')}${o||''}</button>`}
+function tagListe(d){const q=tagAuf(d.n),g=[...mem().filter(m=>!pref.hide.includes(m.id)).map(m=>[m,q.filter(x=>mine(x,m.id))]),[{...G,name:'Wer Zeit hat'},q.filter(x=>!x.m&&!whoOf(x.t).length)]].filter(x=>x[1].length);
+  return`<p class="mut" style="text-align:center">${fmt(d.n,{weekday:'long',day:'numeric',month:'long'})}</p>`+(g.map(([m,l])=>`<section style="display:grid;gap:8px"><div style="display:flex;align-items:center;gap:10px">${m.id?av(m):''}<h3>${esc(m.name)}</h3></div><div class="grp card" style="display:block;padding:2px 16px;${cs(m)}">${l.map(x=>tk(x,tsub(x))).join('')}</div></section>`).join('')||'<p class="mut" style="text-align:center">Keine Aufgaben an diesem Tag.</p>')}
+const TITLE={tagauf:['Aufgaben'],logo:['Logo der App'],rezept:['Rezept'],vorlagen:['Vorlagen'],vorlage:['Neue Vorlage','Vorlage ändern'],gericht:['Gericht auswählen'],event:['Neuer Termin','Termin'],task:['Neue Aufgabe','Aufgabe'],member:['Neues Mitglied','Mitglied'],list:['Neue Liste','Liste'],reward:['Neue Belohnung','Belohnung'],note:['Neue Notiz'],search:['Suchen'],ingr:['Zutaten'],ics:['Kalender importieren'],apple:['An Apple Kalender']};
 const BODY={
+tagauf:tagListe,
+logo:logoBlatt,
 rezept,
 vorlagen:verwalten,vorlage,
 gericht:d=>`<p class="mut" style="text-align:center">${fmt(dn(d.day),{weekday:'long',day:'numeric',month:'long'})}, ${d.k==='lunch'?'mittags':'abends'}</p>`+speisen(d),
@@ -507,9 +531,9 @@ async function handOver(list,name){if(!list.length){toast('Nichts zu übergeben'
   try{await dl.save({filename:name,data:new Blob([toICS(list.map(x=>x.v))],{type:'text/calendar'})})}catch(e){console.warn(e);toast('Die Datei wurde nicht gesichert');return false}
   const m={};list.forEach(x=>m[x.k]=x.h);await(S.settings.apple?patch('settings','apple',{sent:m}):put('settings','apple',{sent:m}));toast('Kalenderdatei erstellt. Jetzt öffnen und hinzufügen.');return true}
 const kind=s=>s.id?'':`<div class="seg">${[['event','Termin'],['task','Aufgabe']].map(([k,l])=>`<button type="button" data-a="kind" data-v="${k}" aria-pressed="${s.kind===k}">${l}</button>`).join('')}</div>`;
-function draw(){if(!sheet)return;const s=sheet,ro=['search','vorlagen','rezept'].includes(s.kind);
-  into(dlg,`<header><button type="button" data-a="close">${s.eltern&&ro?'Zurück':ro?'':'Abbrechen'}</button><h3>${s.kind==='vorlagen'?ART[s.d.art].n:TITLE[s.kind][s.id?1:0]}</h3><button type="button" data-a="${ro?'close':'save'}" ${busy?'disabled':''}>${ro?'Fertig':busy?'Sichert …':s.kind==='ics'?'Importieren':s.kind==='apple'?'Übergeben':'Fertig'}</button></header><div class="bd">${BODY[s.kind](s.d,s)}</div>`);if(toastEl.className)dlg.append(toastEl)}
-function open(s,focus){sheet=s;crop=null;busy=false;dlg.replaceChildren();draw();if(!dlg.open)dlg.showModal();const f=focus&&dlg.querySelector('#f-'+focus);if(f)f.focus();else{dlg.tabIndex=-1;dlg.focus()}}
+function draw(){if(!sheet)return;const s=sheet,ro=['search','vorlagen','rezept','tagauf'].includes(s.kind);
+  into(dlg,`<header><button type="button" data-a="close">${s.eltern&&ro?'Zurück':ro?'':'Abbrechen'}</button><h3>${s.kind==='vorlagen'?ART[s.d.art].n:TITLE[s.kind][s.id?1:0]}</h3><button type="button" data-a="${ro?'close':'save'}" ${busy?'disabled':''}>${ro?'Fertig':busy?'Sichert …':s.kind==='ics'?'Importieren':s.kind==='apple'?'Übergeben':'Fertig'}</button></header><div class="bd">${BODY[s.kind](s.d,s)}</div>`);if(toastEl.className)dlg.append(toastEl);if(dlg.open)passt(dlg)}
+function open(s,focus){sheet=s;crop=null;busy=false;dlg.replaceChildren();draw();if(!dlg.open)dlg.showModal();passt(dlg);const f=focus&&dlg.querySelector('#f-'+focus);if(f)f.focus();else{dlg.tabIndex=-1;dlg.focus()}}
 function close(){if(sheet?.eltern){const{s,top}=sheet.eltern;open(s);const b=dlg.querySelector('.bd');if(b)b.scrollTop=top;return}sheet=null;crop=null;busy=false;if(toastEl.parentNode===dlg)document.body.append(toastEl);if(dlg.open)dlg.close()}
 function blank(k,n=V.view==='kalender'||V.view==='aufgaben'?V.at:today(),from,who=[]){const h=from??Math.min(22*60,(Math.floor(nowMin()/60)+1)*60);
   return{event:{title:'',place:'',start:iso(n),end:iso(n),allDay:false,from:hm(h),to:hm(Math.min(h+60,1439)),who,rep:'none',until:'',ex:[],note:'',count:false},task:{title:'',who,date:iso(n),time:'',rep:'none',until:'',each:false,stars:0,note:'',done:{}},member:{name:'',birthday:'',color:palette(new Set(mem().map(m=>m.color))).find(c=>!mem().some(m=>m.color===c)),order:Date.now()},list:{name:'',order:Date.now()},reward:{title:'',cost:10,used:{}},note:{text:'',who:mem()[0]?.id||''},ingr:{text:''},ics:{who:[]},apple:{who:[],alarm:pref.alarm??'30',fresh:true,imp:false},search:{q:''}}[k]}
@@ -540,6 +564,11 @@ async function save(scope){
     else if(scope==='all'){const sh=dn(d.start)-s.occ,st=dn(o.start)+sh;job=()=>put('events',s.id,{...e,start:iso(st),end:iso(st+lenOf(d)),ex:(o.ex||[]).map(x=>iso(dn(x)+sh))})}
     else job=()=>put('events',s.id||uid(),e)}
   else if(k==='task'){if(!d.date){d.rep='none';d.until='';d.time=''}const e={...d,title:d.title.trim(),stars:+d.stars||0};if(e.who.length===1)e.each=false;if(s.id)delete e.done;job=()=>s.id?patch('tasks',s.id,e):put('tasks',uid(),e)}
+  else if(k==='logo')job=async()=>{const old=S.settings.logo?.photo||'',e={photo:old};if(S.settings.logo?.demo)e.demo=S.settings.logo.demo;
+    if(crop){const b=await cropBlob();if(mode==='demo')e.demo=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
+      else{if(!assets)assets=await self.claude?.use?.('assets');if(!assets)throw new Error('Foto-Speicher nicht erreichbar');e.photo=(await assets.upload(b)).id}}
+    else if(d.nophoto){e.photo='';delete e.demo}
+    const ok=await put('settings','logo',e);if(ok&&old&&old!==e.photo&&assets)assets.delete(old).catch(()=>{});return ok};
   else if(k==='member')job=async()=>{const e={...d,name:d.name.trim()},old=e.photo||'';delete e.nophoto;
     if(crop){const b=await cropBlob();if(mode==='demo')e.demo=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
       else{if(!assets)assets=await self.claude?.use?.('assets');if(!assets)throw new Error('Foto-Speicher nicht erreichbar');e.photo=(await assets.upload(b)).id}}
@@ -573,21 +602,21 @@ const A={
   day(e){V.at=+e.n;pref.cal='tag';savePref();go('kalender')},
   hide(e){pref.hide=pref.hide.includes(e.id)?pref.hide.filter(x=>x!==e.id):[...pref.hide,e.id];savePref();render()},
   ev(e){if(e.id.startsWith('b:'))return A.member({id:e.id.slice(2)});const o=S.events[e.id];if(!o)return;const s=+e.s,l=lenOf(o);open({kind:'event',id:e.id,occ:s,d:{...blank('event'),...structuredClone(o),start:iso(s),end:iso(s+l)}})},
-  task(e){const t=S.tasks[e.id];if(t)open({kind:'task',id:e.id,d:{...blank('task'),...structuredClone(t)}})},
+  task(e){const t=S.tasks[e.id];if(t)open({eltern:sheet?.kind==='tagauf'?zurueck():null,kind:'task',id:e.id,d:{...blank('task'),...structuredClone(t)}})},
   member(e){const m=S.members[e.id];if(m)open({kind:'member',id:e.id,d:{...structuredClone(m),color:okc(m.color)}})},
   reward(e){open({kind:'reward',id:e.id,d:{...S.rewards[e.id]}})},edlist(e){open({kind:'list',id:e.id,d:{...S.lists[e.id]}})},
   new(e){open({kind:e.k,d:blank(e.k)},FOC[e.k])},note(){open({kind:'note',d:blank('note')},'text')},search(){open({kind:'search',d:{q:''}},'q')},
   slot(e,ev,el){const m=Math.floor((ev.clientY-el.getBoundingClientRect().top)/56*2)*30;open({kind:'event',d:blank('event',+e.n,Math.max(0,Math.min(1410,m)),e.m?[e.m]:[])},'title')},
   cellnew(e){open({kind:'event',d:blank('event',+e.n,undefined,e.m?[e.m]:[])},'title')},
-  tick(e){const t=S.tasks[e.id];if(t)patch('tasks',e.id,{done:{[e.k]:(t.done||{})[e.k]?null:iso(today())}})},
+  tick(e){const t=S.tasks[e.id];if(t)patch('tasks',e.id,{done:{[e.k]:(t.done||{})[e.k]?null:iso(today())}}).then(()=>{if(sheet?.kind==='tagauf')draw()})},
   item(e){patch('items',e.id,{done:!S.items[e.id].done})},list(e){pref.list=e.id;savePref();render()},
   rm:e=>remove(e.c,e.id,e.l),
   async clear(e){const d=items(e.id).filter(x=>x.done);for(const x of d)await del('items',x.id);toast('Erledigte entfernt',async()=>{for(const{id,...x}of d)await put('items',id,x)})},
   async redeem(e){const r=S.rewards[e.id],k=uid(),m=M(e.m);if((stars()[e.m]||0)<r.cost)return;if(await patch('rewards',e.id,{used:{[k]:{m:e.m,c:r.cost,d:iso(today())}}}))toast(`${m.name}: ${r.title}`,()=>patch('rewards',e.id,{used:{[k]:null}}))},
   demo(){S=structuredClone(demoData());mode='demo';go('heute')},leave(){const old=S;S=live;mode=db?'live':'nodb';if(old===S)S=live;lastKey='';V.view='heute';render()},
-  async logo(){const dl=await self.claude?.use?.('downloads');if(!dl)return toast('Halte das Logo gedrückt, um es zu sichern');try{const r=await fetch('logo.png');if(!r.ok)throw 0;await dl.save({filename:'Familie-Logo.png',data:await r.blob()})}catch(e){if(e?.code!=='declined')toast('Halte das Logo gedrückt, um es zu sichern')}},
+  async logo(){const dl=await self.claude?.use?.('downloads');if(!dl)return toast('Halte das Logo gedrückt, um es zu sichern');try{const r=await fetch(logoBild('logo.png'));if(!r.ok)throw 0;let b=await r.blob();if(b.type!=='image/png'){const m=await createImageBitmap(b),v=document.createElement('canvas');v.width=m.width;v.height=m.height;v.getContext('2d').drawImage(m,0,0);b=await new Promise(ok=>v.toBlob(ok,'image/png'))}await dl.save({filename:'Familie-Logo.png',data:b})}catch(e){if(e?.code!=='declined')toast('Halte das Logo gedrückt, um es zu sichern')}},
   async backup(){if(busyB)return;busyB=true;toast('Sicherung wird erstellt …');try{
-    const f={};let miss=0;for(const m of mem())if(m.photo){try{const r=await fetch(blobUrl(m.photo));if(!r.ok)throw 0;const b=await r.blob();f[m.photo]=await new Promise((ok,no)=>{const x=new FileReader;x.onload=()=>ok(x.result);x.onerror=no;x.readAsDataURL(b)})}catch{miss++}}
+    const f={};let miss=0;for(const m of[...mem(),S.settings.logo||{}])if(m.photo){try{const r=await fetch(blobUrl(m.photo));if(!r.ok)throw 0;const b=await r.blob();f[m.photo]=await new Promise((ok,no)=>{const x=new FileReader;x.onload=()=>ok(x.result);x.onerror=no;x.readAsDataURL(b)})}catch{miss++}}
     const dl=await self.claude?.use?.('downloads');if(!dl)throw 0;
     await dl.save({filename:`Familie-Sicherung-${iso(today())}.json`,data:JSON.stringify({format:'familienkalender',version:1,daten:Object.fromEntries(COLS.map(c=>[c,S[c]])),fotos:f})});
     toast(miss?`Gesichert, aber ${miss===1?'ein Foto fehlt':miss+' Fotos fehlen'}`:'Sicherung erstellt')
@@ -598,13 +627,13 @@ const A={
   who(e){const d=sheet.d;if(sheet.kind==='note')d.who=e.id;else if(!e.id)d.who=[];else d.who=d.who.includes(e.id)?d.who.filter(x=>x!==e.id):[...d.who,e.id];draw()},
   vorart(e){pref.vor=e.v;savePref();draw()},vorauf(){sheet.zu=false;draw()},
   vor(e){const v=vorlagen('aufgaben').find(x=>x.id===e.id),d=sheet.d;if(!v)return;d.title=v.t;d.rep=v.r;d.until='';d.stars=v.s;d.each=v.e;if(!d.date&&d.rep!=='none')d.date=iso(today());sheet.zu=true;draw();const b=dlg.querySelector('.bd');if(b)b.scrollTop=0},
-  verwalten(e){open({kind:'vorlagen',d:{art:e.v,neu:''}})},
+  async verwalten(e){if(e.v==='gerichte')await nachtragen();open({kind:'vorlagen',d:{art:e.v,neu:''}})},
   vneu(){const d=sheet.d,b=zurueck();open({kind:'vorlage',eltern:b,d:{art:d.art,z:'',a:'',m:'',title:d.neu||'',g:ART[d.art].g[0][0],r:'none',s:d.art==='belohnungen'?10:0,e:false}},'title')},
   vedit(e){const a=sheet.d.art,x=vorlagen(a).find(y=>y.id===e.id);if(x)open({kind:'vorlage',id:x.id,eltern:zurueck(),d:{art:a,z:x.z||'',a:x.a||'',m:x.m||'',title:x.t,g:x.g,r:x.r,s:x.s||(a==='belohnungen'?1:0),e:x.e}})},
   async vweg(e){const a=sheet.d.art,id=e.id;if(sheet.kind==='vorlage')close();if(await setVor(a,{[id]:{weg:true}})){draw();toast(ART[a].e+' gelöscht',async()=>{await setVor(a,{[id]:{weg:false}});draw()})}},
   vfrag(){sheet.ask='zurueck';draw()},
   async vzurueck(){const s=sheet,a=s.d.art,o={};vorlagen(a,1).forEach(x=>{if(x.weg)o[x.id]={weg:false}});s.ask='';if(await setVor(a,o))toast('Wieder da');draw()},
-  update:()=>neuer(true),
+  update:()=>neuer(true),tagauf(e){open({kind:'tagauf',d:{n:+e.n}})},logofoto(){open({kind:'logo',d:{...S.settings.logo}})},
   rezept(e){const p=sheet,d={t:e.t,aus:[]};if(p?.kind==='gericht')Object.assign(d,{day:p.d.day,k:p.d.k,title:p.d.title});open({kind:'rezept',d,eltern:p?zurueck():null})},
   pers(e){pref.pers=Math.min(20,Math.max(1,(pref.pers||4)+ +e.n));savePref();draw()},
   zutat(e){const d=sheet.d,n=+e.n;d.aus=d.aus.includes(n)?d.aus.filter(x=>x!==n):[...d.aus,n];draw()},
@@ -613,9 +642,9 @@ const A={
     busy=false;if(sheet)draw();render();if(ids.length)toast(ids.length===1?'1 Zutat auf der Einkaufsliste':ids.length+' Zutaten auf der Einkaufsliste',async()=>{for(const id of ids)await del('items',id)})},
   rezedit(){const t=sheet.d.t,x=kochbuch()[t];open({kind:'vorlage',id:x?.id,eltern:zurueck(),d:{art:'gerichte',title:x?.t||t,g:x?.g||ART.gerichte.g[0][0],z:x?.z||'',a:x?.a||'',m:x?.m||'',r:'none',s:0,e:false}})},
   bel(e){const v=vorlagen('belohnungen').find(x=>x.id===e.id),d=sheet.d;if(!v)return;d.title=v.t;d.cost=v.s||1;draw();const b=dlg.querySelector('.bd');if(b)b.scrollTop=0},
-  speise(e){open({kind:'gericht',d:{day:e.d,k:e.k,title:(S.meals[e.d]||{})[e.k]||'',neu:'',cat:''}})},
+  async speise(e){await nachtragen();open({kind:'gericht',d:{day:e.d,k:e.k,title:(S.meals[e.d]||{})[e.k]||'',neu:'',cat:''}})},
   kat(e){sheet.d.cat=e.v;draw()},zufall(){const v=vorlagen('gerichte').filter(x=>x.g!=='Schnell und praktisch'),l=v.filter(x=>x.g===sheet.d.cat),a=(l.length?l:v).map(x=>x.t);if(!a.length)return toast('Die Gerichteliste ist leer');A.gericht({v:a[Math.floor(Math.random()*a.length)]})},
-  async gericht(e){const s=sheet,d=s.d;if(busy)return;busy=true;const ok=await setMeal(d.day,d.k,e.v);busy=false;if(ok&&sheet===s){s.eltern=null;close();render();toast(e.v?e.v+' eingetragen':'Eintrag entfernt',()=>setMeal(d.day,d.k,d.title))}},
+  async gericht(e){const s=sheet,d=s.d;if(busy)return;busy=true;const ok=await setMeal(d.day,d.k,e.v),neu=ok&&e.v?await merken(e.v):'';busy=false;if(ok&&sheet===s){s.eltern=null;close();render();toast(e.v?e.v+(neu?' eingetragen und gemerkt':' eingetragen'):'Eintrag entfernt',async()=>{await setMeal(d.day,d.k,d.title);if(neu)await setVor('gerichte',{[neu]:{weg:true}})})}},
   color(e){sheet.d.color=e.v;draw()},nophoto(){crop=null;sheet.d.nophoto=true;draw()}};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;A[el.dataset.a]?.(el.dataset,e,el)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.s==='item'){const i=$('#newitem'),t=i.value.trim();if(!t)return;i.value='';i.focus();put('items',uid(),{list:e.target.dataset.l,text:t,done:false,at:Date.now()})}});
