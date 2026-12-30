@@ -40,7 +40,7 @@ h1,.btn,.nav,.seg,.chip,input,textarea{-webkit-hyphens:none;hyphens:none}
 /* Heute */
 .clock{font:800 36px/1 var(--round);font-variant-numeric:tabular-nums}
 .lanes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding-inline:24px;scroll-padding:24px;scrollbar-width:none}
-.lane{flex:1 0 212px;max-width:420px;min-height:400px;background:var(--c);color:var(--i);border-radius:28px;padding:18px 16px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.lane{flex:1 0 212px;max-width:420px;min-height:290px;background:var(--c);color:var(--i);border-radius:28px;padding:18px 16px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
 .lane .hd{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:6px;text-align:left}
 .lane .av{--s:92px;border:4px solid var(--i)}.lane .hd b{font:800 27px/1.05 var(--round);overflow-wrap:break-word}
 .lane .ev{display:block;width:100%;text-align:left;border-radius:14px;padding:9px 12px;background:color-mix(in srgb,var(--i) 15%,var(--c));font-weight:600;overflow-wrap:break-word}
@@ -54,12 +54,12 @@ h1,.btn,.nav,.seg,.chip,input,textarea{-webkit-hyphens:none;hyphens:none}
 .tk.done .tt{text-decoration:line-through;opacity:.7}
 .lane .tk.done i{background:var(--i);color:var(--c)}
 .st{display:inline-flex;align-items:center;gap:3px;font:700 15px/1 var(--round);white-space:nowrap}.st svg{width:17px;height:17px;fill:currentColor;stroke:none}
-.wid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.wid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{background:var(--card);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .card>header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}.card>header button{color:var(--tint);font-weight:600;min-height:44px;margin-block:-8px}
 .mut{color:var(--sub)}
-.cd{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:50px}.cd strong{font:800 26px/1 var(--round);min-width:54px;height:50px;padding:0 8px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--i)}
-.cd span{font-weight:600}.cd small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.cd{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:50px}.cd strong{font:800 24px/1 var(--round);flex:none;width:62px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--i)}
+.cd span{font-weight:600;flex:1;min-width:0;overflow-wrap:break-word}.cd,.card header,.card h2,.lane .hd,.lane .free{-webkit-hyphens:none;hyphens:none}.card header button{flex:none;white-space:nowrap}.card header h2{min-width:0}.wid .card>header{gap:6px}@media(max-width:700px){.wid{grid-template-columns:minmax(0,1fr)}}.cd small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
 .note{background:var(--c);color:var(--i);border-radius:14px;padding:10px 6px 10px 14px;display:flex;align-items:center;gap:6px;font-weight:500;white-space:pre-wrap;overflow-wrap:break-word}.note span{flex:1}
 .note button{width:40px;height:40px;display:grid;place-items:center;flex:none}.note svg{width:18px;height:18px}
 form.add{display:flex;gap:8px}form.add input{flex:1}
