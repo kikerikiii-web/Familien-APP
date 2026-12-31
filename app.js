@@ -1,5 +1,5 @@
 'use strict';
-self.STAND='31.12.2026, 12:11 Uhr';
+self.STAND='31.12.2026, 15:48 Uhr';
 {
 const $=s=>document.querySelector(s),main=$('#main'),side=$('#side'),dlg=$('#sheet'),app=$('#app'),toastEl=$('#toast');
 const I={handy:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.800"/><path d="M10.500 18.500h3"/>',spiel:'<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.200v.01M17.800 13.800v.01"/>',buch:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',task:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',list:'<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',meal:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',fam:'<circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-8 13-8 13 0M15 5a3.3 3.3 0 010 6M18 20c0-3-.6-4.600-2-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',ck:'<path d="M5 12.500l5 5 9-11"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/>'};
@@ -673,7 +673,7 @@ async function save(scope){
   const need={event:'title',task:'title',member:'name',list:'name',reward:'title',note:'text',ingr:'text',vorlage:'title'}[k];
   if(need&&!String(d[need]||'').trim()){toast({title:'Bitte einen Titel eingeben',name:'Bitte einen Namen eingeben',text:'Bitte etwas eingeben'}[need]);dlg.querySelector('#f-'+need)?.focus();return}
   const lm=k==='task'&&!s.id?vorlagen('aufgaben').filter(x=>x.t.trim().toLowerCase()===d.title.trim().toLowerCase()&&x.s!==(+d.stars||0)):[];
-  if((k==='reward'||k==='vorlage')&&!await erlaubt())return;
+  if((k==='reward'||k==='vorlage'||k==='task'&&sterneNeu(s.id&&S.tasks[s.id],d))&&!await erlaubt())return;
   /* Die Aufgabenliste ist geschützt: ohne Freigabe gilt eine andere Sternzahl nur für diese eine Aufgabe */
   const lmOk=lm.length&&!pinZu();
   if(k==='gericht')return(d.neu||'').trim()?A.gericht({v:d.neu.trim()}):close();
@@ -725,7 +725,9 @@ const step=n=>{const c=V.view==='kalender'?pref.cal:V.view==='essen'?'woche':'ta
 /* ---------- Eltern-PIN: schützt die drei Listen und die Einstellungen ---------- */
 const spAus=()=>!!S.settings.spielan?.aus;
 const pinHash=p=>{let h=5381;for(let r=0;r<500;r++)for(const c of'fk'+p)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const pinAn=()=>!!S.settings.pin?.h;const pinZu=()=>pinAn()&&Date.now()>=pinFrei;let pinFrei=0,pinDlg=null,pinFehl=0,pinWarte=0;
+const pinAn=()=>!!S.settings.pin?.h;/* Vergibt diese Änderung Sterne? Neue Aufgabe mit Sternen, andere Sternzahl, oder bei Sternen: andere Personen, Wiederholung, Uhrzeit */
+const sterneNeu=(o,d)=>{const n=+d.stars||0;if(!o)return n>0;if(n!==(+o.stars||0))return true;if(!n)return false;const f=t=>{const rep=t.date?t.rep||'none':'none';return JSON.stringify([[...(t.who||[])].sort(),!!t.each&&(t.who||[]).length!==1,rep,...(rep==='none'?[]:[t.date,t.until||'',abVon(t)])])};return f(o)!==f(d)};
+const pinZu=()=>pinAn()&&Date.now()>=pinFrei;let pinFrei=0,pinDlg=null,pinFehl=0,pinWarte=0;
 function pinPad(titel,text,mehr){return new Promise(res=>{if(pinDlg)return res(null);const d=pinDlg=document.createElement('dialog');let z='';d.style.cssText='width:min(360px,94%);padding:24px;text-align:center';
   const zu=v=>{pinDlg=null;d.close();d.remove();res(v)};
   d.innerHTML=`<h2>${titel}</h2><p class="mut" style="margin-top:6px">${text}</p><div data-pk style="display:flex;justify-content:center;gap:16px;margin:22px 0"></div><div style="display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(x=>x===''?'<span></span>':`<button type="button" data-z="${x}" aria-label="${x==='⌫'?'Löschen':x}" style="height:72px;border-radius:50%;background:var(--fill);font:600 28px/1 var(--round)">${x}</button>`).join('')}</div><button type="button" data-z="x" class="btn" style="margin-top:16px;background:none;color:var(--tint)">Abbrechen</button>${mehr?`<button type="button" data-z="v" class="btn" style="margin-top:4px;background:none;color:var(--muted,inherit);font-size:14px">${mehr}</button>`:''}`;
@@ -743,7 +745,7 @@ async function erlaubt(immer){if(!pinAn()||!immer&&Date.now()<pinFrei)return tru
     if(++pinFehl>=5){pinFehl=0;pinWarte=Date.now()+60000}text='Das war nicht richtig. Versuch es noch einmal.'}}
 async function pinNeu(){if(!await erlaubt(true))return;const a=await pinPad('Neue PIN','Denk dir vier Ziffern aus, die die Kinder nicht erraten.');if(!a)return;const b=await pinPad('Noch einmal','Gib die gleiche PIN zur Sicherheit noch einmal ein.');if(!b)return;if(a!==b)return toast('Die beiden PINs waren verschieden. Bitte noch einmal.');pinFrei=0;if(await put('settings','pin',{h:pinHash(a),weg:0}))toast('Die Eltern-PIN ist eingeschaltet')}
 async function pinAus(){if(!await erlaubt(true))return;if(await del('settings','pin'))toast('Die Eltern-PIN ist ausgeschaltet')}
-const pinZeile=()=>{const r=pinRest();return`<div class="row" style="flex-wrap:wrap;padding-block:10px;gap:10px"><span style="flex:1 1 220px">Eltern-PIN<br><small class="mut">${r?`Wird in ${Math.ceil(r/36e5)} Stunden gelöscht, weil jemand „PIN vergessen“ angetippt hat`:pinAn()?'Eingeschaltet: Listen und Einstellungen ändern nur Eltern':'Damit nur Eltern Listen und Einstellungen ändern können'}</small></span>${r?'<button class="btn" style="background:var(--fill)" data-a="pinstopp">Stoppen</button>':''}${pinAn()?'<button class="btn" style="background:var(--fill)" data-a="pinaus">Ausschalten</button>':''}<button class="btn" style="background:var(--fill)" data-a="pinneu">${pinAn()?'Ändern':'Einrichten'}</button></div>`};
+const pinZeile=()=>{const r=pinRest();return`<div class="row" style="flex-wrap:wrap;padding-block:10px;gap:10px"><span style="flex:1 1 220px">Eltern-PIN<br><small class="mut">${r?`Wird in ${Math.ceil(r/36e5)} Stunden gelöscht, weil jemand „PIN vergessen“ angetippt hat`:pinAn()?'Eingeschaltet: Sterne, Listen und Einstellungen ändern nur Eltern':'Damit nur Eltern Sterne, Listen und Einstellungen ändern können'}</small></span>${r?'<button class="btn" style="background:var(--fill)" data-a="pinstopp">Stoppen</button>':''}${pinAn()?'<button class="btn" style="background:var(--fill)" data-a="pinaus">Ausschalten</button>':''}<button class="btn" style="background:var(--fill)" data-a="pinneu">${pinAn()?'Ändern':'Einrichten'}</button></div>`};
 const pinPruef=()=>{if(S.settings.pin?.weg&&!pinRest())del('settings','pin').then(()=>toast('Die Eltern-PIN wurde gelöscht'))};
 /* Einmalig: Zähneputzen für alle eintragen, wie von der Familie gewünscht */
 async function zaehne(){if(mode!=='live'||S.settings.zaehne)return;const da=mem().length;if(!await put('settings','zaehne',{am:iso(today())})||!da)return;
