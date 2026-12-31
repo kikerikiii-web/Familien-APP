@@ -50,6 +50,7 @@ h1,.btn,.nav,.seg,.chip,input,textarea{-webkit-hyphens:none;hyphens:none}
 .tk .ck{width:44px;height:44px;margin:-4px -4px -4px -8px;display:grid;place-items:center;flex:none}
 .tk .ck i{width:26px;height:26px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center}
 .tk .ck svg{width:16px;height:16px;stroke-width:3.6;display:none}.tk.done .ck svg{display:block}
+.tk.zu .ck i{opacity:.35;border-style:dashed}.tk.zu.done .ck i{border-style:solid}
 .tk .tt{flex:1;text-align:left;font-weight:500;overflow-wrap:normal;padding-block:6px}.tk .tt small{display:block;font-size:14px;opacity:.85}
 .tk.done .tt{text-decoration:line-through;opacity:.7}
 .lane .tk{gap:6px}.lane .tk.done i{background:var(--i);color:var(--c)}
