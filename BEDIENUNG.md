@@ -1,0 +1,67 @@
+# Was die App kann und was wo steht
+
+Genaue Beschriftungen aus der laufenden App. Bei jeder Änderung an der Oberfläche mitpflegen. Nur Knöpfe nennen, die hier stehen.
+
+## Menü links (am Handy unten)
+Heute, Kalender, Aufgaben, Listen, Essen, Spiele, Familie. „Spiele“ lässt sich unter Familie ausblenden.
+Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach Seite.
+
+## Startseite ohne Daten
+„Erstes Mitglied anlegen“, „Mit Familie verbinden“, „Mit Beispielfamilie ansehen“, „Sicherung laden“.
+
+## Heute
+- Spalte je Mitglied mit Sternestand, Terminen und Aufgaben zum Abhaken, dazu „Alle zusammen“
+- Karten: „Als Nächstes“, „Wir freuen uns auf“, „Heute essen wir“, „Einkauf“, „Pinnwand“ mit „Neue Notiz“
+- Laufende Schulferien stehen oben unter dem Datum.
+
+## Kalender
+- Ansichten: Monat, Woche, Tag, Planer. Pfeile und „Heute“ zum Blättern
+- Termin: Titel, Ort, wer, „Bei ‚Wir freuen uns auf‘ zeigen“, Ganztägig, Beginn, Ende, Wiederholen, Notizen. Beim Ändern auch „Termin löschen“
+- Feiertage und Schulferien erscheinen, wenn unter Familie ein Bundesland gewählt ist. Ferientermine reichen bis Sommer 2030.
+
+## Aufgaben
+- Karte je Mitglied und „Wer Zeit hat“ (gehört niemandem, beim Abhaken fragt die App „Wer hat es gemacht?“)
+- „Später und ohne Datum“
+- „Sterne einlösen“: Knopf „Wunsch aussuchen und einlösen“, darunter die Lieblingswünsche, dazu „Ein Minispiel spielen“ (3 Sterne) mit „Zu den Spielen“
+- „Sterne der Woche“: verdiente Sterne je Person und Tag, Pfeile für frühere Wochen. Ausgegebene Sterne werden nicht abgezogen.
+- Neue Aufgabe: Vorschläge oder eigener Text, wer, Mit Datum oder Ohne Datum, Uhrzeit, Wiederholen, „Jede Person hakt einzeln ab“, „Sterne dafür“ (Keine bis 5)
+
+### Sterne einlösen
+1. Aufgaben, „Wunsch aussuchen und einlösen“
+2. Es öffnet sich „Wunsch aussuchen“ mit allen Wünschen und dem Sternestand.
+3. Beim Wunsch auf das Foto der Person tippen. Blasses Foto: noch nicht genug Sterne. Danach kurz „Rückgängig“ möglich.
+- „Einlösen“ als Knopf gibt es nur bei Wünschen mit „Zusammen sparen“, zum Beispiel „Yes Day“ (100). Dort legt man mit Plus und Minus fest, wer wie viele Sterne gibt. Ohne eigene Auswahl zählen alle unter 18, deren Geburtstag mit Jahr eingetragen ist, sonst alle.
+- Unten im Fenster: „Lieblingswunsch anlegen“ und „Liste bearbeiten“
+- Es gibt zwei Arten: die Wunschliste (unter Familie bearbeitbar) und Lieblingswünsche, die zusätzlich direkt auf der Karte stehen.
+
+## Listen
+- „Einkauf“ und eigene Listen („Neue Liste“), Eintrag hinzufügen, abhaken, löschen, „… entfernen“ für Erledigtes
+- „Aufs Handy“: QR-Code mit einer Kopie der offenen Einträge, oder „Als Text schicken“. Bei verbundenen Handys nicht mehr nötig.
+
+## Essen
+- Je Tag mittags und abends ein Gericht und „Wer kocht?“ (Alle kochen oder ein Mitglied)
+- Tipp aufs Feld: „Gericht auswählen“ mit Kategorien, eigener Eintrag, „Überrasch mich“, „Eintrag entfernen“
+- Buch-Symbol: Rezept mit Personenzahl, Zutaten auf die Einkaufsliste, „Rezept ändern“
+- „Zutaten notieren“ schreibt auf die Einkaufsliste.
+
+## Spiele
+Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-Blitz (je 3 Sterne), Glücksrad (kostenlos).
+
+## Familie
+- Mitglieder: antippen zum Ändern (Foto, Name, Geburtstag, Farbe, „Mitglied entfernen“), „Mitglied“ zum Hinzufügen
+- „Eure Listen“: Gerichte, Aufgaben, Wunschliste, jeweils „Bearbeiten“. Dort ergänzen, ändern, löschen.
+- „Einstellungen“: Aussehen (Automatisch, Hell, Dunkel), Eltern-PIN, Spiele (An, Aus), Andere Geräte, Name der Familie, Feiertage für, Schulferien für, Logo der App (Eigenes Foto, Sichern), Datensicherung (Sichern, Laden), An Apple Kalender übergeben, Kalenderdatei importieren (.ics), Fassung der App mit „Nach Neuem suchen“
+
+### Andere Geräte
+- Noch nicht verbunden: Knopf „Einrichten“, darin „Erstes Gerät einrichten“ und „Mit Familie verbinden“
+- Verbunden: Knopf „Handy verbinden“ mit QR-Code, „Code kopieren“ und „Abgleich beenden …“
+- Der Abgleich läuft etwa alle 15 Sekunden, wenn die App offen und Internet da ist. Er braucht ein Firestore-Projekt. Daten werden vorher auf dem Gerät verschlüsselt.
+- iPhone: Safari und das Symbol auf dem Home-Bildschirm haben getrennte Speicher. Das Symbol einmal extra verbinden: Code in Safari kopieren, im Symbol „Mit Familie verbinden“.
+- Aussehen, ausgeblendete Personen und Ansichten gelten je Gerät.
+
+## Was die App nicht kann
+- Kein automatischer Abgleich mit dem Apple Kalender. Möglich ist nur: Termine als Mail an sich selbst, Anhang antippen. Änderungen dort kommen nicht zurück.
+- Keine Mitteilungen oder Erinnerungen aufs Gerät
+- Kein Reservieren von Sternen für einen Wunsch
+- Die Eltern-PIN wird verlangt für: Wünsche anlegen und ändern, die Listen Aufgaben und Wunschliste, Sterne an einer Aufgabe ändern, Geräte verbinden. Nicht für: Abhaken, Einlösen, Gerichte
+- Am Handy im selben Umfang nutzbar, aber keine App aus dem App Store
