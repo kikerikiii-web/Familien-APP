@@ -30,7 +30,7 @@ main>*{flex:none}
 .ic{width:44px;height:44px;border-radius:50%;background:var(--card);display:inline-grid;place-items:center;flex:none}
 .ic.plus{background:var(--tint);color:light-dark(#fff,#000)}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;background:var(--card);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.pri{background:var(--tint);color:light-dark(#fff,#000)}
+.btn.pri{background:var(--tint);color:light-dark(#fff,#000)}.btn:disabled,.ic:disabled{opacity:.4;cursor:default}
 .seg{display:flex;background:var(--fill);border-radius:12px;padding:3px}
 .seg button{flex:1;min-height:40px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:light-dark(#fff,#5b5b60);box-shadow:0 1px 4px #0002}
