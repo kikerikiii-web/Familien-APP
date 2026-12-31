@@ -26,6 +26,7 @@ Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach 
 - „Später und ohne Datum“
 - „Sterne einlösen“: Knopf „Wunsch aussuchen und einlösen“, darunter die Lieblingswünsche, dazu „Ein Minispiel spielen“ (3 Sterne) mit „Zu den Spielen“
 - „Sterne der Woche“: verdiente Sterne je Person und Tag, Pfeile für frühere Wochen. Ausgegebene Sterne werden nicht abgezogen.
+- „Sterne abziehen“ (Knopf unten in „Sterne der Woche“, mit Eltern-PIN): wer, wie viele (1 bis 5, nie unter null), Grund. Zur Auswahl stehen alle unter 18, deren Geburtstag mit Jahr eingetragen ist, sonst alle. Steht danach unter „Abgezogen“, mit „Zurückgeben“ (auch mit PIN). Die verdienten Sterne in der Tabelle ändern sich dadurch nicht.
 - Neue Aufgabe: Vorschläge oder eigener Text, wer, Mit Datum oder Ohne Datum, Uhrzeit, Wiederholen, „Jede Person hakt einzeln ab“, „Sterne dafür“ (Keine bis 5)
 
 ### Sterne einlösen
@@ -48,6 +49,16 @@ Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach 
 
 ## Spiele
 Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-Blitz (je 3 Sterne), Glücksrad (kostenlos).
+
+### Unsere Insel
+- „Was wollt ihr bauen?“: Bauwerk antippen, dann leuchten die passenden Felder. Leuchtendes Feld antippen, „Hier bauen“. Oder zuerst ein freies Feld antippen und dort aussuchen.
+- Der Finger 👇 und das Leuchten zeigen das Ziel des aktuellen Auftrags (Fuchs Finn, 16 Aufträge). Ist etwas ausgewählt, holt „Zeig mir, wo“ das zurück.
+- Der Holzfäller geht nur auf Wald (Feld mit Tanne), der Steinbruch nur auf Berg. Fehlt so ein Feld, leuchtet das Feld, das man erkunden sollte (1 Stern).
+- „Wer spielt gerade?“ legt fest, wessen Sterne zählen. Reicht es nicht oder ist niemand gewählt, fragt die App „Wer gibt die Sterne?“
+- Weißer Kreis über einem Bauwerk: antippen zum Ernten, oder oben „Ernten“ für alles. Einmal am Tag, höchstens 3 Tage sammeln sich an.
+- Geschenk 🎁 auf der Insel: jeden Tag eins, kostenlos, sobald etwas gebaut ist.
+- Ortsgrößen: Lager, Dorf (4), Städtchen (9), Stadt (15), Königreich (26). Größere Orte schalten Bauwerke frei.
+- Das Foto auf der Insel sitzt am zuletzt gebauten Bauwerk der Person.
 
 ## Familie
 - Mitglieder: antippen zum Ändern (Foto, Name, Geburtstag, Farbe, „Mitglied entfernen“), „Mitglied“ zum Hinzufügen
