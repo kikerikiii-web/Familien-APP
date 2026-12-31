@@ -22,6 +22,7 @@ Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach 
 ## Aufgaben
 - Karte je Mitglied und „Wer Zeit hat“ (gehört niemandem, beim Abhaken fragt die App „Wer hat es gemacht?“)
 - Wiederkehrende Aufgaben (zum Beispiel Zähneputzen) lassen sich nur am selben Tag abhaken oder wieder öffnen, überall in der App. An anderen Tagen ist der Kreis blass und gestrichelt, ein Tipp nennt den Grund. Einmalige Aufgaben gehen jederzeit, auch vorab oder verspätet.
+- „Abhaken erst ab“ (Uhrzeit, nur bei wiederkehrenden Aufgaben, im Fenster der Aufgabe): vorher gesperrt, unter dem Namen steht zum Beispiel „Ab 18:00 Uhr“. Für „Zähneputzen abends“ ist 18:00 voreingestellt. Ändern verlangt die Eltern-PIN, falls eingerichtet.
 - „Später und ohne Datum“
 - „Sterne einlösen“: Knopf „Wunsch aussuchen und einlösen“, darunter die Lieblingswünsche, dazu „Ein Minispiel spielen“ (3 Sterne) mit „Zu den Spielen“
 - „Sterne der Woche“: verdiente Sterne je Person und Tag, Pfeile für frühere Wochen. Ausgegebene Sterne werden nicht abgezogen.

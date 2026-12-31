@@ -1,5 +1,5 @@
 'use strict';
-self.STAND='31.12.2026, 08:03 Uhr';
+self.STAND='31.12.2026, 08:05 Uhr';
 {
 const $=s=>document.querySelector(s),main=$('#main'),side=$('#side'),dlg=$('#sheet'),app=$('#app'),toastEl=$('#toast');
 const I={handy:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.800"/><path d="M10.500 18.500h3"/>',spiel:'<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.200v.01M17.800 13.800v.01"/>',buch:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',task:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',list:'<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',meal:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',fam:'<circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-8 13-8 13 0M15 5a3.3 3.3 0 010 6M18 20c0-3-.6-4.600-2-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',ck:'<path d="M5 12.500l5 5 9-11"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/>'};
@@ -124,10 +124,11 @@ function wunschListe(){const s=stars(),ms=mem(),eig=Object.entries(S.rewards).fi
 const wlWunsch=v=>({title:v.t,cost:v.s||1,zus:!!v.z2,who:v.z2?kinder():[]}),wlFind=id=>vorlagen('belohnungen').find(x=>x.id===id);
 const wlBuch=(v,u)=>{const id='wl-'+v.id;return S.rewards[id]?patch('rewards',id,{title:v.t,cost:v.s||1,used:u}):put('rewards',id,{...wlWunsch(v),gone:true,used:u})};
 const vonWem=q=>{const p=q.done&&!q.m&&!whoOf(q.t).length&&q.t.p?.[q.key],m=p&&M(p.w[0]);return m?'Erledigt von '+m.name:''};
-/* Wiederkehrende Aufgaben lassen sich nur an ihrem eigenen Tag abhaken: -1 vorbei, 0 offen, 1 kommt noch */
-const sperre=(t,k)=>(t.rep||'none')==='none'||!/^\d{4}-/.test(k)?0:Math.sign(dn(k.slice(0,10))-today());
+/* Wiederkehrende Aufgaben lassen sich nur an ihrem eigenen Tag abhaken: -1 vorbei, 0 offen, 1 kommt noch, 2 heute erst ab der Uhrzeit */
+const abVon=t=>t.ab??(/zähne.*abend/i.test(t.title||'')?'18:00':'');
+const sperre=(t,k)=>(t.rep||'none')==='none'||!/^\d{4}-/.test(k)?0:Math.sign(dn(k.slice(0,10))-today())||(abVon(t)&&!(t.done||{})[k]&&nowMin()<mins(abVon(t))?2:0);
 const tk=(q,sub)=>`<div class="tk${q.done?' done':''}${sperre(q.t,q.key)?' zu':''}"><button class="ck" data-a="tick" data-id="${esc(q.t.id)}" data-k="${esc(q.key)}" aria-label="${sperre(q.t,q.key)?(q.done?'Erledigt, gesperrt':'Gesperrt'):q.done?'Wieder öffnen':'Erledigt'}: ${esc(q.t.title)}"><i>${ic('ck')}</i></button><button class="tt" data-a="task" data-id="${esc(q.t.id)}">${esc(q.t.title)}${vonWem(q)||sub?`<small>${esc(vonWem(q)||sub)}</small>`:''}</button>${q.t.stars?st(q.t.stars):''}</div>`;
-const tsub=q=>q.over?'Offen seit '+fmt(dn(q.t.date),{day:'numeric',month:'short'}):q.t.time||'';
+const tsub=q=>sperre(q.t,q.key)===2?`Ab ${abVon(q.t)} Uhr`:q.over?'Offen seit '+fmt(dn(q.t.date),{day:'numeric',month:'short'}):q.t.time||'';
 
 /* ---------- Ansichten ---------- */
 const top=(h,sub,mid='',plus='event')=>`<div class="top"><h1>${h}${sub?`<small>${sub}</small>`:''}</h1>${mid}<button class="ic" data-a="search" aria-label="Suchen">${ic('find')}</button>${plus?`<button class="ic plus" data-a="new" data-k="${plus}" aria-label="Neu">${ic('plus')}</button>`:''}</div>`;
@@ -569,7 +570,7 @@ event(d,s){const q=s.ask;if(q==='save')return ask('Dieser Termin wiederholt sich
   `<div class="grp">${sw('allDay','Ganztägig',d.allDay)}${val('Beginn',`<span class="dt">${inp('start','date',d.start,'aria-label="Beginn, Datum"')}${d.allDay?'':inp('from','time',d.from,'aria-label="Beginn, Uhrzeit"')}</span>`)}${val('Ende',`<span class="dt">${inp('end','date',d.end,`min="${d.start}" aria-label="Ende, Datum"`)}${d.allDay?'':inp('to','time',d.to,'aria-label="Ende, Uhrzeit"')}</span>`)}</div>`+clash(d)+
   `<div class="grp">${repGrp(d)}</div><div class="grp"><textarea id="f-note" data-f="note" rows="3" placeholder="Notizen" aria-label="Notizen" maxlength="4000">${esc(d.note)}</textarea></div>`+(s.id?`<button type="button" class="del" style="color:var(--tint)" data-a="apple1">Gesicherten Termin an Apple Kalender übergeben</button><button type="button" class="del" data-a="delete">Termin löschen</button>`:'')},
 task(d,s){return kind(s)+`<div class="grp">${title(d,'Eigene Aufgabe eintragen')}</div>`+vorschlag(d,s)+pick(d)+
-  `<div class="grp"><div class="row"><span>Wann?</span><div class="seg" role="group" aria-label="Wann?" style="flex:0 1 280px">${[['1','Mit Datum'],['','Ohne Datum']].map(([v,l])=>`<button type="button" data-a="datum" data-v="${v}" aria-pressed="${!!d.date===!!v}">${l}</button>`).join('')}</div></div>${d.date?val('Datum',`<span class="dt">${inp('date','date',d.date,'aria-label="Datum"')}${inp('time','time',d.time,'aria-label="Uhrzeit, optional"')}</span>`)+repGrp(d):''}${d.who.length!==1?sw('each','Jede Person hakt einzeln ab',d.each):''}${sel('stars','Sterne dafür',STERNE,d.stars)}</div><div class="grp"><textarea id="f-note" data-f="note" rows="3" placeholder="Notizen" aria-label="Notizen" maxlength="4000">${esc(d.note)}</textarea></div>`+(s.id?`<button type="button" class="del" data-a="delete">Aufgabe löschen</button>`:'')},
+  `<div class="grp"><div class="row"><span>Wann?</span><div class="seg" role="group" aria-label="Wann?" style="flex:0 1 280px">${[['1','Mit Datum'],['','Ohne Datum']].map(([v,l])=>`<button type="button" data-a="datum" data-v="${v}" aria-pressed="${!!d.date===!!v}">${l}</button>`).join('')}</div></div>${d.date?val('Datum',`<span class="dt">${inp('date','date',d.date,'aria-label="Datum"')}${inp('time','time',d.time,'aria-label="Uhrzeit, optional"')}</span>`)+repGrp(d)+(d.rep!=='none'?val('Abhaken erst ab',inp('ab','time',abVon(d),'aria-label="Abhaken erst ab, Uhrzeit, optional"')):''):''}${d.who.length!==1?sw('each','Jede Person hakt einzeln ab',d.each):''}${sel('stars','Sterne dafür',STERNE,d.stars)}</div><div class="grp"><textarea id="f-note" data-f="note" rows="3" placeholder="Notizen" aria-label="Notizen" maxlength="4000">${esc(d.note)}</textarea></div>`+(s.id?`<button type="button" class="del" data-a="delete">Aufgabe löschen</button>`:'')},
 member(d,s){if(s.ask==='del')return ask(`${esc(d.name)} wirklich entfernen? Termine und Aufgaben bleiben erhalten, die Zuordnung und das Foto gehen verloren.`,[['delall','Mitglied entfernen'],['unask','Behalten',1]]);
   const used=new Set(mem().filter(m=>m.id!==s.id).map(m=>m.color)),p=palette(used);if(!p.includes(d.color))p.push(d.color);
   return`<div class="ph0" style="${cs(d)}">${crop?`<div class="crop" id="crop"><img src="${crop.src}" alt="Ausschnitt verschieben" style="${cropCss()}"></div><input type="range" id="zoom" min="1" max="4" step="0.01" value="${crop.z}" aria-label="Foto vergrößern"><p class="mut">Foto verschieben, Regler zum Vergrößern</p>`:av(d.nophoto?{...d,photo:'',demo:''}:d)}
@@ -672,7 +673,7 @@ async function save(scope){
   const need={event:'title',task:'title',member:'name',list:'name',reward:'title',note:'text',ingr:'text',vorlage:'title'}[k];
   if(need&&!String(d[need]||'').trim()){toast({title:'Bitte einen Titel eingeben',name:'Bitte einen Namen eingeben',text:'Bitte etwas eingeben'}[need]);dlg.querySelector('#f-'+need)?.focus();return}
   const lm=k==='task'&&!s.id?vorlagen('aufgaben').filter(x=>x.t.trim().toLowerCase()===d.title.trim().toLowerCase()&&x.s!==(+d.stars||0)):[];
-  if(k==='task'&&(lm.length||(+d.stars||0)!==(+(s.id&&S.tasks[s.id]?.stars)||0))&&!await erlaubt()||k==='reward'&&!await erlaubt())return;
+  if(k==='task'&&(lm.length||(+d.stars||0)!==(+(s.id&&S.tasks[s.id]?.stars)||0)||s.id&&S.tasks[s.id]&&d.rep!=='none'&&abVon(d)!==abVon(S.tasks[s.id]))&&!await erlaubt()||k==='reward'&&!await erlaubt())return;
   if(k==='gericht')return(d.neu||'').trim()?A.gericht({v:d.neu.trim()}):close();
   let job;
   if(k==='event'){
@@ -685,7 +686,7 @@ async function save(scope){
     if(scope==='one')job=async()=>await put('events',uid(),{...e,rep:'none',until:'',ex:[]})&&await patch('events',s.id,{ex:[...(o.ex||[]),iso(s.occ)]});
     else if(scope==='all'){const sh=dn(d.start)-s.occ,st=dn(o.start)+sh;job=()=>put('events',s.id,{...e,start:iso(st),end:iso(st+lenOf(d)),ex:(o.ex||[]).map(x=>iso(dn(x)+sh))})}
     else job=()=>put('events',s.id||uid(),e)}
-  else if(k==='task'){if(!d.date){d.rep='none';d.until='';d.time=''}const e={...d,title:d.title.trim(),stars:+d.stars||0};if(e.who.length===1)e.each=false;delete e.p;if(s.id){delete e.done;e.p=festhalten(S.tasks[s.id]||{})}job=async()=>{if(s.id)return patch('tasks',s.id,e);const ok=await put('tasks',uid(),e);if(ok&&lm.length&&await setVor('aufgaben',Object.fromEntries(lm.map(x=>[x.id,{s:e.stars}]))))toast(`Gemerkt: „${lm[0].t}“ gibt ab jetzt ${e.stars===1?'1 Stern':e.stars?e.stars+' Sterne':'keine Sterne'}`);return ok}}
+  else if(k==='task'){if(!d.date){d.rep='none';d.until='';d.time=''}const e={...d,title:d.title.trim(),stars:+d.stars||0};e.ab=e.rep==='none'?'':abVon(d);if(e.who.length===1)e.each=false;delete e.p;if(s.id){delete e.done;e.p=festhalten(S.tasks[s.id]||{})}job=async()=>{if(s.id)return patch('tasks',s.id,e);const ok=await put('tasks',uid(),e);if(ok&&lm.length&&await setVor('aufgaben',Object.fromEntries(lm.map(x=>[x.id,{s:e.stars}]))))toast(`Gemerkt: „${lm[0].t}“ gibt ab jetzt ${e.stars===1?'1 Stern':e.stars?e.stars+' Sterne':'keine Sterne'}`);return ok}}
   else if(k==='logo')job=async()=>{const old=S.settings.logo?.photo||'',e={photo:old};if(S.settings.logo?.demo)e.demo=S.settings.logo.demo;
     if(crop){const b=await cropBlob();if(mode==='demo')e.demo=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
       else{if(!assets)assets=await self.claude?.use?.('assets');if(!assets)throw new Error('Foto-Speicher nicht erreichbar');e.photo=(await assets.upload(b)).id}}
@@ -916,7 +917,7 @@ const A={
   async new(e){if(e.k==='reward'&&!await erlaubt())return;open({eltern:sheet?.kind==='wuensche'?zurueck():null,kind:e.k,d:blank(e.k)},FOC[e.k])},note(){open({kind:'note',d:blank('note')},'text')},search(){open({kind:'search',d:{q:''}},'q')},
   slot(e,ev,el){const m=Math.floor((ev.clientY-el.getBoundingClientRect().top)/56*2)*30;open({kind:'event',d:blank('event',+e.n,Math.max(0,Math.min(1410,m)),e.m?[e.m]:[])},'title')},
   cellnew(e){open({kind:'event',d:blank('event',+e.n,undefined,e.m?[e.m]:[])},'title')},
-  async tick(e){const t=S.tasks[e.id];if(!t)return;const z=sperre(t,e.k);if(z)return toast(z>0?`Das geht erst am ${fmt(dn(e.k.slice(0,10)),{weekday:'long'})}, ${fmt(dn(e.k.slice(0,10)),{day:'numeric',month:'long'})}`:'Dieser Tag ist schon vorbei');const auf=(t.done||{})[e.k];let p=verdient(t,e.k);
+  async tick(e){const t=S.tasks[e.id];if(!t)return;const z=sperre(t,e.k);if(z)return toast(z===2?`Das geht heute erst ab ${abVon(t)} Uhr`:z>0?`Das geht erst am ${fmt(dn(e.k.slice(0,10)),{weekday:'long'})}, ${fmt(dn(e.k.slice(0,10)),{day:'numeric',month:'long'})}`:'Dieser Tag ist schon vorbei');const auf=(t.done||{})[e.k];let p=verdient(t,e.k);
     if(!auf&&p.n&&!p.w.some(M)&&!e.k.includes('_')){const w=await werWars(t,p.n);if(!w)return;p={n:p.n,w:[w]};toast(M(w).name+' bekommt '+(p.n===1?'1 Stern':p.n+' Sterne')+'!')}
     if(auf&&p.n){const s=stars(),w=p.w.find(x=>M(x)&&s[x]<p.n);if(w)return toast('Das geht nicht mehr: '+M(w).name+' hat die Sterne dafür schon ausgegeben')}
     patch('tasks',e.id,{done:{[e.k]:auf?null:iso(today())},p:{[e.k]:auf?null:p}}).then(()=>{if(sheet?.kind==='tagauf')draw()})},
@@ -984,7 +985,7 @@ let sx=null;main.addEventListener('touchstart',e=>{sx=e.touches.length===1&&e.ta
 main.addEventListener('touchend',e=>{if(!sx)return;const x=e.changedTouches[0].clientX-sx[0],y=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))step(x<0?1:-1)},{passive:true});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEW[h]&&h!==V.view)go(h)});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
-let day=today();setInterval(()=>{const t=today();if(t!==day){if(V.at===day)V.at=t;day=t;if(V.view==='aufgaben')render();if(sheet?.kind==='tagauf')draw()}if(V.view==='heute'||V.view==='kalender')render()},20000);
+let day=today();setInterval(()=>{const t=today();if(t!==day){if(V.at===day)V.at=t;day=t;if(sheet?.kind==='tagauf')draw()}if(['heute','kalender','aufgaben'].includes(V.view))render()},20000);
 
 /* ---------- Eigenständige App: neue Fassung selbst laden ---------- */
 async function neuer(laut){if(!self.eigenstaendig||!/^https?:$/.test(location.protocol))return;
