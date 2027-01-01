@@ -80,5 +80,6 @@ self.abgleich={status:st,bald,los,misch:mischDok,
   trennen:()=>sperre(vergessen),
   /* Für alle beenden: gespeicherte Einträge überall löschen. Jedes Gerät behält seine Daten. */
   async beenden(){const z=Z;if(!z)return;await sperre(async()=>{for(;;){const j=await ruf(z,z.eltern+':runQuery',{structuredQuery:{from:[{collectionId:'d'}],select:{fields:[{fieldPath:'__name__'}]},limit:200}}),l=j.filter(x=>x.document).map(x=>x.document.name);if(!l.length)break;await ruf(z,z.wurzel+':commit',{writes:l.map(n=>({delete:n}))})}await schreiben(z,[{k:ENDE,v:1}]);await vergessen()})}};
-(async()=>{const g=await tx('meta','readonly',o=>o.get('zugang'));if(!g)return;Z=await zugang(g);st.an=true;melde();await self.speicher.ready;los()})().catch(console.warn);
+/* bereit: erst danach steht fest, ob dieses Gerät verbunden ist */
+self.abgleich.bereit=(async()=>{const g=await tx('meta','readonly',o=>o.get('zugang'));if(!g)return;Z=await zugang(g);st.an=true;melde();self.speicher.ready.then(los)})().catch(console.warn);
 }
