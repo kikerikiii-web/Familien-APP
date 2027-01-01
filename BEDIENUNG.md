@@ -2,6 +2,10 @@
 
 Genaue Beschriftungen aus der laufenden App. Bei jeder Änderung an der Oberfläche mitpflegen. Nur Knöpfe nennen, die hier stehen.
 
+
+## Aussehen
+Glas-Optik: farbiger Hintergrund, durchscheinende Karten und Fenster, schwebende Leiste (iPad links, Handy unten). Hell und dunkel. Hat das Gerät „Transparenz reduzieren“ an, werden die Flächen fest.
+
 ## Menü links (am Handy unten)
 Heute, Kalender, Aufgaben, Listen, Essen, Spiele, Familie. „Spiele“ lässt sich unter Familie ausblenden.
 Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach Seite.
