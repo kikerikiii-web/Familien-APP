@@ -26,7 +26,7 @@ Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach 
 - „Später und ohne Datum“
 - „Sterne einlösen“: Knopf „Wunsch aussuchen und einlösen“, darunter die Lieblingswünsche, dazu „Ein Minispiel spielen“ (3 Sterne) mit „Zu den Spielen“
 - „Sterne der Woche“: verdiente Sterne je Person und Tag, Pfeile für frühere Wochen. Ausgegebene Sterne werden nicht abgezogen.
-- „Sterne abziehen“ (Knopf unten in „Sterne der Woche“, mit Eltern-PIN): wer, wie viele (1 bis 5, nie unter null), Grund. Zur Auswahl stehen alle unter 18, deren Geburtstag mit Jahr eingetragen ist, sonst alle. Steht danach unter „Abgezogen“, mit „Zurückgeben“ (auch mit PIN). Die verdienten Sterne in der Tabelle ändern sich dadurch nicht.
+- „Sterne abziehen“ (Knopf unten in „Sterne der Woche“, mit Eltern-PIN): wer, wie viele (1 bis 5, nie unter null), Grund aus der Liste (stellt die Zahl gleich ein) oder eigener Text. „Gründe bearbeiten“ öffnet die Liste. Zur Auswahl stehen alle unter 18, deren Geburtstag mit Jahr eingetragen ist, sonst alle. Steht danach unter „Abgezogen“, mit „Zurückgeben“ (auch mit PIN); danach ist die Zeile weg. Die verdienten Sterne in der Tabelle ändern sich dadurch nicht.
 - Neue Aufgabe: Vorschläge oder eigener Text, wer, Mit Datum oder Ohne Datum, Uhrzeit, Wiederholen, „Jede Person hakt einzeln ab“, „Sterne dafür“ (Keine bis 5)
 
 ### Sterne einlösen
@@ -62,7 +62,7 @@ Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-
 
 ## Familie
 - Mitglieder: antippen zum Ändern (Foto, Name, Geburtstag, Farbe, „Mitglied entfernen“), „Mitglied“ zum Hinzufügen
-- „Eure Listen“: Gerichte, Aufgaben, Wunschliste, jeweils „Bearbeiten“. Dort ergänzen, ändern, löschen.
+- „Eure Listen“: Gerichte, Aufgaben, Wunschliste, „Gründe für Sternabzug“ (Grund und „Sterne weg“ 1 bis 5), jeweils „Bearbeiten“. Dort ergänzen, ändern, löschen.
 - „Einstellungen“: Aussehen (Automatisch, Hell, Dunkel), Eltern-PIN, Spiele (An, Aus), Andere Geräte, Name der Familie, Feiertage für, Schulferien für, Logo der App (Eigenes Foto, Sichern), Datensicherung (Sichern, Laden), An Apple Kalender übergeben, Kalenderdatei importieren (.ics), Fassung der App mit „Nach Neuem suchen“
 
 ### Andere Geräte
@@ -76,5 +76,5 @@ Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-
 - Kein automatischer Abgleich mit dem Apple Kalender. Möglich ist nur: Termine als Mail an sich selbst, Anhang antippen. Änderungen dort kommen nicht zurück.
 - Keine Mitteilungen oder Erinnerungen aufs Gerät
 - Kein Reservieren von Sternen für einen Wunsch
-- Die Eltern-PIN wird verlangt für: die drei Listen unter Familie (Gerichte, Aufgaben, Wunschliste) samt Lieblingswünschen und „Rezept ändern“ beim Sichern, und alles in der Karte „Einstellungen“ außer „Nach Neuem suchen“. Einmal eingegeben gilt sie 5 Minuten; PIN ändern oder ausschalten fragt immer. Außerdem beim Vergeben von Sternen: neue Aufgabe mit Sternen (auch aus den Vorschlägen), andere Sternzahl, und bei Aufgaben mit Sternen andere Personen, Wiederholung oder „Abhaken erst ab“. Nicht für: Aufgaben ohne Sterne, Titel, Notizen oder Datum einer einmaligen Aufgabe ändern, Aufgaben löschen, Abhaken, Einlösen, Termine, Essensplan, Einkauf, Mitglieder. Mit PIN merkt sich die Aufgabenliste eine beim Anlegen geänderte Sternzahl; ohne PIN auf „Keine“ gesetzt, bleibt die Liste unverändert.
+- Die Eltern-PIN wird verlangt für: die vier Listen unter Familie (Gerichte, Aufgaben, Wunschliste, Gründe für Sternabzug) samt Lieblingswünschen und „Rezept ändern“ beim Sichern, und alles in der Karte „Einstellungen“ außer „Nach Neuem suchen“. Einmal eingegeben gilt sie 5 Minuten; PIN ändern oder ausschalten fragt immer. Außerdem beim Vergeben von Sternen: neue Aufgabe mit Sternen (auch aus den Vorschlägen), andere Sternzahl, und bei Aufgaben mit Sternen andere Personen, Wiederholung oder „Abhaken erst ab“. Nicht für: Aufgaben ohne Sterne, Titel, Notizen oder Datum einer einmaligen Aufgabe ändern, Aufgaben löschen, Abhaken, Einlösen, Termine, Essensplan, Einkauf, Mitglieder. Mit PIN merkt sich die Aufgabenliste eine beim Anlegen geänderte Sternzahl; ohne PIN auf „Keine“ gesetzt, bleibt die Liste unverändert.
 - Am Handy im selben Umfang nutzbar, aber keine App aus dem App Store
