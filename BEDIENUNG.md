@@ -26,6 +26,7 @@ Oben rechts: Lupe (sucht in Terminen, Aufgaben, Listen) und Plus (Neu), je nach 
 ## Aufgaben
 - Karte je Mitglied und „Wer Zeit hat“ (gehört niemandem, beim Abhaken fragt die App „Wer hat es gemacht?“)
 - Wiederkehrende Aufgaben (zum Beispiel Zähneputzen) lassen sich nur am selben Tag abhaken oder wieder öffnen, überall in der App. An anderen Tagen ist der Kreis blass und gestrichelt, ein Tipp nennt den Grund. Einmalige Aufgaben gehen jederzeit, auch vorab oder verspätet.
+- Nicht erledigte Aufgaben wandern mit auf den nächsten Tag und zeigen „Offen seit …“. Einmalige bleiben, bis sie erledigt sind. Wiederkehrende mit Namen (oder einzeln für jede Person): nur der letzte verpasste Tag, zusätzlich zur Aufgabe von heute, höchstens 31 Tage zurück. Nicht: Zähneputzen und wiederkehrende Aufgaben für „Wer Zeit hat“. Mitgenommenes lässt sich heute abhaken und gibt die Sterne.
 - „Abhaken erst ab“ (Uhrzeit, nur bei wiederkehrenden Aufgaben, im Fenster der Aufgabe): vorher gesperrt, unter dem Namen steht zum Beispiel „Ab 18:00 Uhr“. Für „Zähneputzen abends“ ist 18:00 voreingestellt.
 - „Später und ohne Datum“
 - „Sterne einlösen“: Knopf „Wunsch aussuchen und einlösen“, darunter die Lieblingswünsche, dazu „Ein Minispiel spielen“ (3 Sterne) mit „Zu den Spielen“
@@ -68,6 +69,11 @@ Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-
 - Mitglieder: antippen zum Ändern (Foto, Name, Geburtstag, Farbe, „Mitglied entfernen“), „Mitglied“ zum Hinzufügen
 - „Eure Listen“: Gerichte, Aufgaben, Wunschliste, „Gründe für Sternabzug“ (Grund und „Sterne weg“ 1 bis 5), jeweils „Bearbeiten“. Dort ergänzen, ändern, löschen.
 - „Einstellungen“: Aussehen (Automatisch, Hell, Dunkel), Eltern-PIN, Spiele (An, Aus), Andere Geräte, Name der Familie, Feiertage für, Schulferien für, Logo der App (Eigenes Foto, Sichern), Datensicherung (Sichern, Laden), An Apple Kalender übergeben, Kalenderdatei importieren (.ics), Fassung der App mit „Nach Neuem suchen“
+
+### Dieses Gerät gehört
+- Nach „Mit Familie verbinden“ fragt die App „Wer bist du?“: Person antippen oder „Gerät für alle“. Schon verbundene Handys fragen einmal beim nächsten Öffnen.
+- Ändern: Familie, Karte „Dieses Gerät gehört“, „Ändern“ (ohne PIN). Gilt nur für dieses Gerät.
+- Wirkung: eigene Spalte zuerst bei Heute und Aufgaben, „Hallo …“ oben bei Heute, eigene Person voreingestellt bei Notizen, auf der Insel und bei Spielen. Keine besonderen Rechte, die Eltern-PIN gilt weiter.
 
 ### Andere Geräte
 - Noch nicht verbunden: Knopf „Einrichten“, darin „Erstes Gerät einrichten“ und „Mit Familie verbinden“
