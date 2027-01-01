@@ -2,6 +2,8 @@
 /* Eigenständige Fassung: Speicher und Fotos liegen nur auf diesem Gerät (IndexedDB). */
 {
 self.eigenstaendig=true;
+/* iPhone und iPad ohne Manifest: Nur so merkt sich das Symbol die angezeigte Adresse statt der festen Startseite */
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
 /* In der App-Store-Fassung übernimmt die App das Sichern von Dateien */
 const nativ=self.webkit?.messageHandlers?.sichern;self.alsApp=!!nativ;
 const open=new Promise((ok,no)=>{const r=indexedDB.open('familienkalender',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('fotos')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});

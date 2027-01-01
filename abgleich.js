@@ -41,7 +41,7 @@ async function schreiben(z,l){const w=await Promise.all(l.map(async({k,v,u})=>{c
   const j=await ruf(z,z.wurzel+':commit',{writes:w});return j.writeResults.map(x=>x.updateTime||j.commitTime)}
 
 const st={an:false,fehler:'',zuletzt:0,laeuft:false,rest:0},melde=()=>dispatchEvent(new Event('abgleich'));
-const vergessen=async()=>{Z=null;await tx('stand','readwrite',o=>o.clear());await tx('meta','readwrite',o=>o.clear());Object.assign(st,{an:false,fehler:'',zuletzt:0});melde()};
+const vergessen=async()=>{Z=null;self.caches?.delete('zugang').catch(()=>{});await tx('stand','readwrite',o=>o.clear());await tx('meta','readwrite',o=>o.clear());Object.assign(st,{an:false,fehler:'',zuletzt:0});melde()};
 const ENDE='ende';
 async function runde(){const S=self.speicher;await S.ready;let ab=await tx('meta','readonly',o=>o.get('ab'));const stand=await lesenStand();
   /* Einträge mit fast gleicher Uhrzeit können sich überholen: kurz nach einer Änderung noch einmal etwas früher lesen */

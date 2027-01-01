@@ -79,7 +79,7 @@ Unsere Insel (Eintritt frei, bauen kostet Sterne), Memory, Vier gewinnt, Rechen-
 - Noch nicht verbunden: Knopf „Einrichten“, darin „Erstes Gerät einrichten“ und „Mit Familie verbinden“
 - Verbunden: Knopf „Handy verbinden“ mit QR-Code, „Code kopieren“ und „Abgleich beenden …“
 - Der Abgleich läuft etwa alle 15 Sekunden, wenn die App offen und Internet da ist. Er braucht ein Firestore-Projekt. Daten werden vorher auf dem Gerät verschlüsselt.
-- iPhone und iPad: Safari und das Symbol auf dem Home-Bildschirm haben getrennte Speicher. Nach dem Verbinden in Safari zeigt die App „App als Symbol“ mit den Schritten; später: Familie, „Dieses Gerät gehört“, „App als Symbol“, „Anlegen“ (nur in Safari sichtbar). Solange das Fenster offen ist, steht der Zugang in der Adresse. Ein so angelegtes Symbol verbindet sich beim ersten Öffnen selbst und kennt die gewählte Person. Ältere Symbole löschen und neu anlegen.
+- iPhone und iPad: Safari und das Symbol auf dem Home-Bildschirm haben getrennte Speicher. Nach dem Verbinden in Safari zeigt die App „App als Symbol“: „Zugang kopieren“, Teilen, Zum Home-Bildschirm. Später: Familie, „Dieses Gerät gehört“, „App als Symbol“, „Anlegen“ (nur in Safari sichtbar). Das neue Symbol versucht, sich selbst zu verbinden. Klappt das nicht, steht dort „Fast fertig“: „Verbinden“, dann „Einsetzen“. Das ist einmal nötig, danach bleibt das Symbol verbunden.
 - Ein schon verbundenes Gerät wird durch denselben QR-Code nicht noch einmal gefragt. Im privaten Modus bleibt nichts gespeichert.
 - Aussehen, ausgeblendete Personen und Ansichten gelten je Gerät.
 
